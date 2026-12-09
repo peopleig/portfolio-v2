@@ -1,0 +1,49 @@
+---
+import '@fontsource-variable/source-sans-3/wght.css';
+import '../styles/global.css';
+import { socials } from '../content/portfolio';
+import { sitePath } from '../lib/paths';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Prachet Patel',
+  description = 'Prachet Patel, a third-year CSE undergrad at IIT Roorkee. Projects, photography, and writing.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#fffefa" />
+    <meta name="description" content={description} />
+    <link rel="icon" href="data:," />
+    <title>{title}</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header wrap" id="top">
+      <a class="wordmark" href={sitePath()}>Prachet Patel</a>
+      <nav aria-label="Main navigation">
+        <a href={sitePath('#work')}>Work</a>
+        <a href={sitePath('#photography')}>Photography</a>
+        <a href={sitePath('#writing')}>Writing</a>
+      </nav>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+
+    <footer class="site-footer wrap">
+      <nav aria-label="Social links">
+        {socials.map((social) => <a href={social.href}>{social.label}</a>)}
+      </nav>
+    </footer>
+  </body>
+</html>
