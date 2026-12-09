@@ -1,0 +1,138 @@
+---
+import { workGroups } from '../content/portfolio';
+import { sitePath } from '../lib/paths';
+import ProjectDescription from './ProjectDescription.astro';
+---
+
+<section class="page-section work-section" id="work" aria-labelledby="work-title">
+  <h2 id="work-title">Work</h2>
+  <div data-work>
+    <div class="work-tabs" role="tablist" aria-label="Types of work" hidden>
+      {workGroups.map((group, index) => (
+        <button
+          type="button"
+          id={`tab-${group.id}`}
+          role="tab"
+          aria-controls={`work-${group.id}`}
+          aria-selected={index === 0}
+          tabindex={index === 0 ? 0 : -1}
+        >
+          {group.label}
+        </button>
+      ))}
+    </div>
+
+    {workGroups.map((group) => (
+      <section class="work-panel" id={`work-${group.id}`} data-work-panel>
+        <h3 data-work-label>{group.label}</h3>
+        <ul class="project-index">
+          {group.projects.map((project) => (
+            <li>
+              <a
+                class="project-entry"
+                href={sitePath(`work/${project.id}/`)}
+                data-project={project.id}
+                data-colour={project.colour}
+              >
+                <span class="project-shape" aria-hidden="true"></span>
+                <span class="project-name">{project.title}</span>
+                <span class="project-summary">{project.description}</span>
+                <span class="project-open" aria-hidden="true">+</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+
+    <dialog class="project-dialog" aria-labelledby="project-title" data-project-dialog>
+      <div class="project-sheet" data-project-sheet>
+        <form method="dialog" class="dialog-controls">
+          <button class="text-button" autofocus>Close <span aria-hidden="true">×</span></button>
+        </form>
+        <h2 id="project-title" data-project-title></h2>
+        <div data-project-content></div>
+      </div>
+    </dialog>
+
+    {workGroups.flatMap((group) => group.projects).map((project) => (
+      <template id={`project-${project.id}`} data-title={project.title}>
+        <ProjectDescription project={project} />
+      </template>
+    ))}
+  </div>
+</section>
+
+<script>
+  const work = document.querySelector<HTMLElement>('[data-work]');
+
+  if (work) {
+    const tabList = work.querySelector<HTMLElement>('[role="tablist"]')!;
+    const tabs = Array.from(tabList.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+    const panels = Array.from(work.querySelectorAll<HTMLElement>('[data-work-panel]'));
+
+    function selectTab(current: HTMLButtonElement, moveFocus = false) {
+      tabs.forEach((tab, index) => {
+        const selected = tab === current;
+        tab.setAttribute('aria-selected', String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+        panels[index].hidden = !selected;
+      });
+
+      if (moveFocus) current.focus();
+    }
+
+    panels.forEach((panel, index) => {
+      panel.setAttribute('role', 'tabpanel');
+      panel.setAttribute('aria-labelledby', tabs[index].id);
+      panel.querySelector<HTMLElement>('[data-work-label]')!.hidden = true;
+    });
+    selectTab(tabs[0]);
+    tabList.hidden = false;
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => selectTab(tab));
+      tab.addEventListener('keydown', (event) => {
+        const key = event.key;
+        const destinations: Record<string, number> = {
+          ArrowRight: (index + 1) % tabs.length,
+          ArrowLeft: (index - 1 + tabs.length) % tabs.length,
+          Home: 0,
+          End: tabs.length - 1,
+        };
+
+        if (!Object.hasOwn(destinations, key)) return;
+        event.preventDefault();
+        selectTab(tabs[destinations[key]], true);
+      });
+    });
+
+    const dialog = work.querySelector<HTMLDialogElement>('[data-project-dialog]')!;
+    const title = dialog.querySelector<HTMLElement>('[data-project-title]')!;
+    const content = dialog.querySelector<HTMLElement>('[data-project-content]')!;
+    const sheet = dialog.querySelector<HTMLElement>('[data-project-sheet]')!;
+    let opener: HTMLAnchorElement | undefined;
+
+    work.querySelectorAll<HTMLAnchorElement>('[data-project]').forEach((entry) => {
+      entry.setAttribute('aria-haspopup', 'dialog');
+      entry.addEventListener('click', (event) => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        if (typeof dialog.showModal !== 'function') return;
+
+        const page = document.getElementById(`project-${entry.dataset.project}`) as HTMLTemplateElement;
+        event.preventDefault();
+        opener = entry;
+        sheet.dataset.colour = entry.dataset.colour;
+        title.textContent = page.dataset.title ?? '';
+        content.replaceChildren(page.content.cloneNode(true));
+        dialog.scrollTop = 0;
+        dialog.showModal();
+      });
+    });
+
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+    dialog.addEventListener('close', () => opener?.focus());
+  }
+</script>

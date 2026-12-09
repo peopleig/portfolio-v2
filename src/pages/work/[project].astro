@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProjectDescription from '../../components/ProjectDescription.astro';
+import { workGroups, type Project } from '../../content/portfolio';
+import { sitePath } from '../../lib/paths';
+
+export function getStaticPaths() {
+  return workGroups.flatMap((group) => group.projects.map((project) => ({
+    params: { project: project.id },
+    props: { project },
+  })));
+}
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+---
+
+<Base title={`${project.title} | Prachet Patel`} description={project.description}>
+  <div class="wrap inner-page">
+    <a class="return-link" href={sitePath('#work')}>Back to work</a>
+    <article class="project-sheet standalone-project" data-colour={project.colour}>
+      <h1>{project.title}</h1>
+      <ProjectDescription project={project} />
+    </article>
+  </div>
+</Base>
