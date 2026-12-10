@@ -26,7 +26,7 @@ const collections = await Promise.all(photoCollections.map(async ({ name, photos
 <section class="page-section" id="photography" aria-labelledby="photography-title" data-gallery>
   <h2 id="photography-title">Photography</h2>
 
-  <ul class="collection-list collection-list--wall" aria-label="Photo collections">
+  <ul class="collection-list collection-list--stacks" aria-label="Photo collections">
     {collections.map(({ name, cover, preview, size, start }) => (
       <li>
         <a

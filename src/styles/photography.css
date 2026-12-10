@@ -41,20 +41,44 @@
   .collection-link:hover .collection-arrow { color: var(--ink); }
 }
 
-.collection-list--wall .collection-link { border-bottom: 1px solid var(--line); }
-.collection-list--wall li:first-child { grid-column: 1 / -1; }
-.collection-list--wall .collection-cover { aspect-ratio: 5 / 6; }
-.collection-list--wall li:first-child .collection-cover { aspect-ratio: 16 / 9; }
+.collection-list--stacks { row-gap: 1.3rem; }
+.collection-list--stacks .collection-link { padding-inline: .15rem .5rem; }
 
-@media (min-width: 46rem) {
-  .collection-list--wall { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-  .collection-list--wall > li { grid-column: span 2; }
-  .collection-list--wall > li:first-child { grid-column: span 4; }
+.collection-list--stacks .collection-cover {
+  isolation: isolate;
+  margin-block: .25rem .45rem;
+  background: transparent;
+}
 
-  .collection-list--wall li:nth-child(-n + 2) .collection-cover {
-    aspect-ratio: auto;
-    height: clamp(15rem, 31vw, 21rem);
-  }
+.collection-list--stacks .collection-cover::before,
+.collection-list--stacks .collection-cover::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border: 1px solid var(--line);
+  border-radius: .2rem;
+  background: var(--surface);
+  content: '';
+}
+
+.collection-list--stacks .collection-cover::before { transform: translate(.35rem, .3rem) rotate(3deg); }
+.collection-list--stacks .collection-cover::after { transform: translate(.18rem, .16rem) rotate(1.5deg); }
+.collection-list--stacks li:nth-child(even) .collection-cover::before { transform: translate(.28rem, .34rem) rotate(-3deg); }
+.collection-list--stacks li:nth-child(even) .collection-cover::after { transform: translate(.15rem, .2rem) rotate(-1.5deg); }
+
+.collection-list--stacks .collection-cover img {
+  padding: .3rem;
+  border: 1px solid var(--rule);
+  border-radius: .2rem;
+  background: var(--background);
+}
+
+@media (min-width: 38rem) {
+  .collection-list--stacks { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (min-width: 56rem) {
+  .collection-list--stacks { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 }
 
 .photo-dialog { width: min(calc(100% - 1.5rem), 61rem); }
