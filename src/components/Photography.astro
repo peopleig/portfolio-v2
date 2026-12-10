@@ -1,41 +1,71 @@
 ---
-import { photos } from '../content/portfolio';
+import { collagePhotos, photos } from '../content/portfolio';
+
+const views = [
+  { id: 'prints', label: 'Prints', items: photos },
+  { id: 'collage', label: 'Collage', items: collagePhotos },
+];
 ---
 
 <section class="page-section" id="photography" aria-labelledby="photography-title" data-gallery>
   <div class="photography-heading">
     <h2 id="photography-title">Photography</h2>
-    <div class="print-pagination" data-print-controls role="group" aria-label="Browse prints" hidden>
-      <button type="button" data-print-step="-1" aria-label="Scroll prints left" aria-controls="print-reel">←</button>
-      <button type="button" data-print-step="1" aria-label="Scroll prints right" aria-controls="print-reel">→</button>
-    </div>
+    <fieldset class="photo-view-picker" data-photo-picker hidden>
+      <legend class="visually-hidden">Photo layout</legend>
+      {views.map((view, index) => (
+        <label>
+          <input type="radio" name="photo-view" value={view.id} checked={index === 0} />
+          <span>{view.label}</span>
+        </label>
+      ))}
+    </fieldset>
   </div>
 
-  <ul class="print-reel" id="print-reel" data-print-reel aria-label="Photo prints" tabindex="0">
-    {photos.map((photo, index) => (
-      <li class="print-slot" data-colour={['blue', 'pink', 'mint'][index % 3]}>
-        <a
-          class="photo-print"
-          href={photo.image.src}
-          data-photo
-          data-title={photo.title}
-          data-caption={photo.caption}
-          aria-label={`Open photo: ${photo.title}`}
-        >
-          <img
-            src={photo.image.src}
-            alt={photo.alt}
-            width={photo.image.width}
-            height={photo.image.height}
-            loading="lazy"
-            decoding="async"
-            draggable="false"
-          />
-          <span>{photo.title}</span>
-        </a>
-      </li>
-    ))}
-  </ul>
+  {views.map((view) => (
+    <div data-photo-view={view.id} hidden={view.id !== 'prints'}>
+      {view.id === 'prints' && (
+        <div class="print-pagination" data-print-controls role="group" aria-label="Browse prints" hidden>
+          <button type="button" data-print-step="-1" aria-label="Scroll prints left" aria-controls="print-reel">←</button>
+          <button type="button" data-print-step="1" aria-label="Scroll prints right" aria-controls="print-reel">→</button>
+        </div>
+      )}
+      <ul
+        class={view.id === 'prints' ? 'print-reel' : 'photo-collage'}
+        id={view.id === 'prints' ? 'print-reel' : undefined}
+        data-photo-list
+        data-print-reel={view.id === 'prints' ? '' : undefined}
+        aria-label={view.id === 'prints' ? 'Photo prints' : 'Photo collage'}
+        tabindex={view.id === 'prints' ? 0 : undefined}
+      >
+        {view.items.map((photo, index) => (
+          <li
+            class={view.id === 'prints' ? 'print-slot' : 'collage-tile'}
+            data-colour={['blue', 'pink', 'mint'][index % 3]}
+          >
+            <a
+              class={view.id === 'prints' ? 'photo-print' : 'collage-photo'}
+              href={photo.image.src}
+              data-photo
+              data-title={photo.title}
+              data-caption={photo.caption}
+              aria-label={`Open photo: ${photo.title}`}
+            >
+              <img
+                src={photo.image.src}
+                alt={photo.alt}
+                width={photo.image.width}
+                height={photo.image.height}
+                loading="lazy"
+                decoding="async"
+                draggable="false"
+              />
+              <span>{photo.title}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  ))}
 
   <dialog class="photo-dialog" aria-labelledby="photo-title" data-photo-dialog>
     <div class="photo-viewer">
@@ -65,13 +95,30 @@ import { photos } from '../content/portfolio';
 
   if (gallery) {
     const dialog = gallery.querySelector<HTMLDialogElement>('[data-photo-dialog]')!;
-    const frames = Array.from(gallery.querySelectorAll<HTMLAnchorElement>('[data-photo]'));
+    const lists = Array.from(gallery.querySelectorAll<HTMLUListElement>('[data-photo-list]'));
     const image = dialog.querySelector<HTMLImageElement>('[data-full-photo]')!;
     const title = dialog.querySelector<HTMLElement>('[data-photo-title]')!;
     const caption = dialog.querySelector<HTMLElement>('[data-photo-caption]')!;
     const count = dialog.querySelector<HTMLElement>('[data-photo-count]')!;
     let current = 0;
+    let frames: HTMLAnchorElement[] = [];
     let opener: HTMLAnchorElement | undefined;
+
+    const picker = gallery.querySelector<HTMLFieldSetElement>('[data-photo-picker]')!;
+    const panels = Array.from(gallery.querySelectorAll<HTMLElement>('[data-photo-view]'));
+
+    function showView(id: string) {
+      panels.forEach((panel) => { panel.hidden = panel.dataset.photoView !== id; });
+    }
+
+    picker.addEventListener('change', (event) => {
+      if (event.target instanceof HTMLInputElement) showView(event.target.value);
+    });
+
+    const firstView = new URLSearchParams(window.location.search).get('photos') === 'collage' ? 'collage' : 'prints';
+    picker.querySelector<HTMLInputElement>(`input[value="${firstView}"]`)!.checked = true;
+    showView(firstView);
+    picker.hidden = false;
 
     const reel = gallery.querySelector<HTMLElement>('[data-print-reel]')!;
     const prints = Array.from(reel.querySelectorAll<HTMLElement>('.print-slot'));
@@ -135,17 +182,21 @@ import { photos } from '../content/portfolio';
       count.textContent = `${current + 1} of ${frames.length}`;
     }
 
-    frames.forEach((frame, index) => {
-      frame.setAttribute('aria-haspopup', 'dialog');
-      frame.addEventListener('click', (event) => {
-        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-        if (typeof dialog.showModal !== 'function') return;
+    lists.forEach((list) => {
+      const photosInView = Array.from(list.querySelectorAll<HTMLAnchorElement>('[data-photo]'));
+      photosInView.forEach((frame, index) => {
+        frame.setAttribute('aria-haspopup', 'dialog');
+        frame.addEventListener('click', (event) => {
+          if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+          if (typeof dialog.showModal !== 'function') return;
 
-        event.preventDefault();
-        opener = frame;
-        showPhoto(index);
-        dialog.scrollTop = 0;
-        dialog.showModal();
+          event.preventDefault();
+          opener = frame;
+          frames = photosInView;
+          showPhoto(index);
+          dialog.scrollTop = 0;
+          dialog.showModal();
+        });
       });
     });
 

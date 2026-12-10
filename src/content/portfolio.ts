@@ -1,6 +1,9 @@
 import pangong from '../../assets/photos/pangong-lake.webp';
 import stars from '../../assets/photos/starry-night.webp';
 import rooftop from '../../assets/photos/rooftop.webp';
+import clock from '../../assets/photos/clock.webp';
+import suits from '../../assets/photos/suits.webp';
+import cake from '../../assets/photos/cake.webp';
 
 type ProjectLink = { label: string; href: string };
 
@@ -97,6 +100,28 @@ export const photos = [
     image: rooftop,
     alt: 'A black-and-white silhouette of peaked roofs and chimneys beneath low clouds.',
     caption: 'From up here, there’s almost nothing in the frame except the roofline and the sky. That was enough.',
+  },
+];
+
+export const collagePhotos = [
+  ...photos,
+  {
+    title: 'Red Alarm',
+    image: clock,
+    alt: 'A round alarm clock in silhouette against a bright red backdrop.',
+    caption: 'An ordinary alarm clock, with the light doing almost all the work.',
+  },
+  {
+    title: 'Suits',
+    image: suits,
+    alt: 'Four people in dark suits walk away from the camera in black and white.',
+    caption: 'Four people walking into hard afternoon light. I liked the way their shadows broke up the pavement.',
+  },
+  {
+    title: 'Chocolate Cake',
+    image: cake,
+    alt: 'A chocolate cake topped with berries, with a brass goblet in the background.',
+    caption: 'A little still life with cake, berries, and a goblet catching the light.',
   },
 ];
 

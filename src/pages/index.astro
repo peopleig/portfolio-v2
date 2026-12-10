@@ -17,7 +17,7 @@ const pieces = Object.values(
 ---
 
 <Base>
-  <div class="wrap">
+  <div class="wrap portfolio-sections">
     <section class="hero" aria-labelledby="intro-title">
       <div class="hero-copy">
         <h1 id="intro-title">Hi, I’m <span>Prachet.</span></h1>
@@ -33,19 +33,31 @@ const pieces = Object.values(
 
     <section class="page-section writing-section" id="writing" aria-labelledby="writing-title">
       <h2 id="writing-title">Writing &amp; books</h2>
-      <div class="reading-corner">
-        <ul class="writing-index" aria-label="Pieces">
-          {pieces.map(({ frontmatter, url }) => (
+      <div class="reading-shelf">
+        <ul class="writing-books" aria-label="Pieces">
+          {pieces.map(({ frontmatter, url }, index) => (
             <li>
-              <h3><a href={url}>{frontmatter.title}</a></h3>
-              <p>{frontmatter.description}</p>
+              <a class="writing-book" data-colour={index % 2 ? 'yellow' : 'blue'} href={url}>
+                <span class="book-mark" aria-hidden="true"></span>
+                <h3>{frontmatter.title}</h3>
+                <span class="book-summary">{frontmatter.description}</span>
+              </a>
             </li>
           ))}
         </ul>
-        <div class="currently-reading">
-          <h3>Reading right now</h3>
-          <p class="current-book"><cite>{reading.current}</cite> <span>by {reading.author}</span></p>
-          <p><strong>A few favourites</strong> {reading.favourites.join(', ')}</p>
+        <div class="shelf-notes">
+          <div class="currently-reading">
+            <h3>Reading right now</h3>
+            <p class="current-book"><cite>{reading.current}</cite> <span>by {reading.author}</span></p>
+          </div>
+          <div class="shelf-favourites">
+            <h3>A few favourites</h3>
+            <ul class="book-stack">
+              {reading.favourites.map((book, index) => (
+                <li data-colour={['pink', 'mint', 'blue'][index % 3]}><cite>{book}</cite></li>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
     </section>
