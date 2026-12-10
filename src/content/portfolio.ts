@@ -74,7 +74,9 @@ export const reading = {
   favourites: ['Sherlock Holmes', 'Angels and Demons (Dan Brown)', "Robert Ludlum's books"],
 };
 
+export const contactEmail = 'patelprachet@gmail.com';
+
 export const socials = [
-  { label: 'GitHub', href: 'https://github.com/peopleig' },
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/prachetpatel07/' },
+  { label: 'GitHub', icon: 'github', href: 'https://github.com/peopleig' },
+  { label: 'LinkedIn', icon: 'linkedin', href: 'https://www.linkedin.com/in/prachetpatel07/' },
 ];

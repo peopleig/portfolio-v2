@@ -101,7 +101,6 @@ h1, h2, h3, h4 { margin: 0; line-height: 1.07; text-wrap: balance; }
 .site-header nav, .site-footer nav { display: flex; flex-wrap: wrap; gap: 0 clamp(.9rem, 3.4vw, 2rem); }
 .site-header a { text-decoration: none; }
 .site-header nav a { padding-inline: .55rem; }
-.site-footer a:hover { text-decoration: underline; }
 
 .site-header .wordmark {
   justify-self: start;
@@ -184,7 +183,7 @@ h1, h2, h3, h4 { margin: 0; line-height: 1.07; text-wrap: balance; }
 :root[data-theme='dark'] .theme-tooltip { background: #000; color: #fff; }
 
 @media (hover: hover) and (pointer: fine) {
-  :is(.site-header nav a, .piece-entry, .project-links a):hover {
+  :is(.site-header nav a, .piece-entry, .project-links a, .icon-link):hover {
     --link-glitch-red: #ed394d;
     --link-glitch-blue: #248fff;
     background: #000;
@@ -193,7 +192,7 @@ h1, h2, h3, h4 { margin: 0; line-height: 1.07; text-wrap: balance; }
     text-shadow: -1px 0 var(--link-glitch-red), 1px 0 var(--link-glitch-blue);
   }
 
-  :root[data-theme='dark'] :is(.site-header nav a, .piece-entry, .project-links a):hover { background: #fff; color: #000; }
+  :root[data-theme='dark'] :is(.site-header nav a, .piece-entry, .project-links a, .icon-link):hover { background: #fff; color: #000; }
   .site-menu-toggle:hover { background: var(--control-hover); }
 
   .theme-control:not([data-tooltip-dismissed]) .theme-toggle:focus-visible + .theme-tooltip,
@@ -377,7 +376,15 @@ h1, h2, h3, h4 { margin: 0; line-height: 1.07; text-wrap: balance; }
 .project-summary { grid-area: 2 / 1 / auto / -1; color: var(--muted); font-size: .94rem; line-height: 1.45; overflow-wrap: anywhere; }
 .project-open { grid-area: 1 / 2; color: var(--muted); font-size: 1.35rem; line-height: 1; }
 
-.site-footer { justify-content: flex-end; border-top: 1px solid var(--line); padding-block: .8rem 1.25rem; }
+.site-footer { justify-content: flex-end; gap: .25rem .35rem; border-top: 1px solid var(--line); padding-block: .8rem 1.25rem; }
+.site-footer nav { gap: .35rem; }
+.contact-title { margin-inline-end: auto; font-size: 1rem; font-weight: 650; }
+.contact-email { display: flex; align-items: center; gap: .8rem; min-width: 0; }
+.contact-address { font-size: clamp(.86rem, 3.35vw, 1rem); overflow-wrap: anywhere; }
+
+@media (max-width: 600px) {
+  .contact-title { display: none; }
+}
 
 .icon-link {
   justify-content: center;
@@ -394,7 +401,9 @@ h1, h2, h3, h4 { margin: 0; line-height: 1.07; text-wrap: balance; }
 }
 
 /* Compensate for the different transparent margins in the supplied icons. */
+.link-icon--mail { --link-icon-image: url('../../assets/icons/mail.svg'); --link-icon-size: 95%; }
 .link-icon--github { --link-icon-image: url('../../assets/icons/github.svg'); --link-icon-size: 105%; }
+.link-icon--linkedin { --link-icon-image: url('../../assets/icons/linkedin.svg'); --link-icon-size: 131%; }
 
 @media (forced-colors: active) {
   .link-icon { forced-color-adjust: none; background: LinkText; }
@@ -512,6 +521,12 @@ dialog::backdrop { background: var(--dialog-backdrop); }
 
   .site-menu-toggle:not([hidden])[aria-expanded='false'] + nav { display: none; }
   .site-menu-toggle:not([hidden]) + nav a { padding-inline: .7rem; }
+}
+
+@media (720px <= width <= 864px) {
+  .site-header { column-gap: .75rem; }
+  .site-header nav { column-gap: .55rem; }
+  .site-header nav a { padding-inline: .35rem; }
 }
 
 @media (max-width: 40rem) {

@@ -1,7 +1,7 @@
 ---
 import '@fontsource-variable/roboto-mono/wght.css';
 import '../styles/global.css';
-import { socials } from '../content/portfolio';
+import { contactEmail, socials } from '../content/portfolio';
 import { sitePath } from '../lib/paths';
 
 interface Props {
@@ -119,6 +119,7 @@ const {
           <a href={sitePath('#work')}>Work</a>
           <a href={sitePath('#photography')}>Photography</a>
           <a href={sitePath('#literature')}>Literature</a>
+          <a href="#contact">Contact</a>
         </nav>
         <div class="theme-control">
           <button class="theme-toggle" type="button" role="switch" aria-label="Dark mode" aria-checked="true" aria-describedby="theme-tooltip" data-theme-toggle hidden>
@@ -133,9 +134,20 @@ const {
       <slot />
     </main>
 
-    <footer class="site-footer wrap">
+    <footer class="site-footer wrap" id="contact">
+      <h2 class="contact-title">Contact</h2>
+      <div class="contact-email">
+        <span class="contact-address">{contactEmail}</span>
+        <a class="icon-link" href={`mailto:${contactEmail}`} aria-label={`Email ${contactEmail}`}>
+          <span class="link-icon link-icon--mail" aria-hidden="true"></span>
+        </a>
+      </div>
       <nav aria-label="Social links">
-        {socials.map((social) => <a href={social.href}>{social.label}</a>)}
+        {socials.map((social) => (
+          <a class="icon-link" href={social.href} aria-label={social.label}>
+            <span class:list={['link-icon', `link-icon--${social.icon}`]} aria-hidden="true"></span>
+          </a>
+        ))}
       </nav>
     </footer>
 
