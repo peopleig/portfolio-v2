@@ -36,11 +36,11 @@ const notes: Record<string, Record<number, PhotoNotes>> = {
   },
 };
 
-const images = import.meta.glob<ImageMetadata>('../../assets/photos/*/*.webp', { eager: true, import: 'default' });
+const images = import.meta.glob<ImageMetadata>('../../assets/photos/*/web/*.webp', { eager: true, import: 'default' });
 const collections = new Map<string, Photo[]>();
 
 for (const [path, image] of Object.entries(images)) {
-  const match = path.match(/\/([^/]+)\/(\d+)\.webp$/);
+  const match = path.match(/\/([^/]+)\/web\/(\d+)\.webp$/);
   if (!match) continue;
 
   const [, name, number] = match;
