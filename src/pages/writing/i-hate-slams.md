@@ -2,9 +2,8 @@
 layout: ../../layouts/ReadingPage.astro
 title: I Hate Slams
 order: 4
+subtitle: The very first slam poem I wrote
 ---
-
-[The very first slam poem I wrote]  
 
 Step up to the mic,  
 tap it twice - is this thing on?  

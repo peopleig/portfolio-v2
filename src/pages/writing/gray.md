@@ -2,10 +2,8 @@
 layout: ../../layouts/ReadingPage.astro
 title: Gray
 order: 2
+subtitle: '2024'
 ---
-
-2024  
-<br>
 
 She possessed a uniquely dishevelled look. Her face, once pretty and full of life, was now just a
 sheet of skin stretched over her skull. It was complemented by her unkempt, thinning hair, a

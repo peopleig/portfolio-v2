@@ -2,11 +2,10 @@
 layout: ../../layouts/ReadingPage.astro
 title: The Fight
 order: 1
+subtitle: |-
+  Prompt: Write about a huge argument between two married men in 10 minutes.
+  I allowed myself 12 minutes, because kya farak padta hein.
 ---
-
-[Prompt: Write about a huge argument between two married men in 10 minutes.  
-I allowed myself 12 minutes, because kya farak padta hein.]  
-<br>
 
 It’s often said that every human has two parts: a body and a soul.  
 The same can be said for rooms. The bedroom, the one beside the study, not the one at the end of the hall (that’s the guest room), looked neat and clean. Everything was in its place, meticulous and precise. The sheets clean, the blankets folded, the pillows fluffed, as neat as a freshly dressed kindergartener patiently waiting for the bus. Its present physical form gave no indication of what moments the room and its walls had witnessed. That’s the job of the soul. And the soul told quite a different story. Loud and quiet at the same time. It had a certain melancholy about it. Every time Dominic walked into the room, he was reminded of the fight he’d had with his long-time husband, Louis.  

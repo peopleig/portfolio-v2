@@ -2,9 +2,8 @@
 layout: ../../layouts/ReadingPage.astro
 title: Call it Rigmarole
 order: 3
+subtitle: An attempt at a slam poem written near the end of my second year at college.
 ---
-
-[An attempt at a slam poem written near the end of my second year at college.]  
 
 Hi.  
 What a weird word, hi.  
