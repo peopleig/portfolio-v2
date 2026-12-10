@@ -101,10 +101,6 @@ export const photos = [
     alt: 'A black-and-white silhouette of peaked roofs and chimneys beneath low clouds.',
     caption: 'From up here, there’s almost nothing in the frame except the roofline and the sky. That was enough.',
   },
-];
-
-export const collagePhotos = [
-  ...photos,
   {
     title: 'Red Alarm',
     image: clock,

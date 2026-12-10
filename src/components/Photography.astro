@@ -1,71 +1,53 @@
 ---
-import { collagePhotos, photos } from '../content/portfolio';
+import { getImage } from 'astro:assets';
+import { photos } from '../content/portfolio';
 
-const views = [
-  { id: 'prints', label: 'Prints', items: photos },
-  { id: 'collage', label: 'Collage', items: collagePhotos },
-];
+const batchSize = 8;
+const previews = await Promise.all(photos.map((photo) => getImage({
+  src: photo.image,
+  width: Math.min(photo.image.width, 416),
+  format: 'webp',
+  quality: 77,
+})));
 ---
 
 <section class="page-section" id="photography" aria-labelledby="photography-title" data-gallery>
-  <div class="photography-heading">
-    <h2 id="photography-title">Photography</h2>
-    <fieldset class="photo-view-picker" data-photo-picker hidden>
-      <legend class="visually-hidden">Photo layout</legend>
-      {views.map((view, index) => (
-        <label>
-          <input type="radio" name="photo-view" value={view.id} checked={index === 0} />
-          <span>{view.label}</span>
-        </label>
-      ))}
-    </fieldset>
-  </div>
+  <h2 id="photography-title">Photography</h2>
 
-  {views.map((view) => (
-    <div data-photo-view={view.id} hidden={view.id !== 'prints'}>
-      {view.id === 'prints' && (
-        <div class="print-pagination" data-print-controls role="group" aria-label="Browse prints" hidden>
-          <button type="button" data-print-step="-1" aria-label="Scroll prints left" aria-controls="print-reel">←</button>
-          <button type="button" data-print-step="1" aria-label="Scroll prints right" aria-controls="print-reel">→</button>
-        </div>
-      )}
-      <ul
-        class={view.id === 'prints' ? 'print-reel' : 'photo-collage'}
-        id={view.id === 'prints' ? 'print-reel' : undefined}
-        data-photo-list
-        data-print-reel={view.id === 'prints' ? '' : undefined}
-        aria-label={view.id === 'prints' ? 'Photo prints' : 'Photo collage'}
-        tabindex={view.id === 'prints' ? 0 : undefined}
-      >
-        {view.items.map((photo, index) => (
-          <li
-            class={view.id === 'prints' ? 'print-slot' : 'collage-tile'}
-            data-colour={['blue', 'pink', 'mint'][index % 3]}
+  <div class="photo-board">
+    <ul class="print-board" id="photo-prints" aria-label="Photo prints">
+      {photos.map((photo, index) => (
+        <li class="print-slot" data-colour={['blue', 'pink', 'mint', 'yellow'][index % 4]}>
+          <a
+            class="photo-print"
+            href={photo.image.src}
+            data-photo
+            data-title={photo.title}
+            data-caption={photo.caption}
+            aria-label={`Open photo: ${photo.title}`}
           >
-            <a
-              class={view.id === 'prints' ? 'photo-print' : 'collage-photo'}
-              href={photo.image.src}
-              data-photo
-              data-title={photo.title}
-              data-caption={photo.caption}
-              aria-label={`Open photo: ${photo.title}`}
-            >
-              <img
-                src={photo.image.src}
-                alt={photo.alt}
-                width={photo.image.width}
-                height={photo.image.height}
-                loading="lazy"
-                decoding="async"
-                draggable="false"
-              />
-              <span>{photo.title}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </div>
-  ))}
+            <img
+              {...previews[index].attributes}
+              src={previews[index].src}
+              alt={photo.alt}
+              loading="lazy"
+              decoding="async"
+              draggable="false"
+            />
+            <span>{photo.title}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    {photos.length > batchSize && (
+      <div class="print-board-actions">
+        <button class="text-button" type="button" data-more-prints={batchSize} aria-controls="photo-prints" hidden>
+          Show more photos
+        </button>
+      </div>
+    )}
+  </div>
 
   <dialog class="photo-dialog" aria-labelledby="photo-title" data-photo-dialog>
     <div class="photo-viewer">
@@ -80,11 +62,13 @@ const views = [
           <h3 id="photo-title" data-photo-title></h3>
           <p data-photo-caption></p>
         </div>
-        <div class="gallery-controls" aria-label="Browse photographs">
-          <button class="text-button" type="button" data-photo-step="-1">Previous</button>
-          <span class="photo-count" data-photo-count></span>
-          <button class="text-button" type="button" data-photo-step="1">Next</button>
-        </div>
+        {photos.length > 1 && (
+          <div class="gallery-controls" role="group" aria-label="Browse photographs">
+            <button class="text-button" type="button" data-photo-step="-1">Previous</button>
+            <span class="photo-count" data-photo-count></span>
+            <button class="text-button" type="button" data-photo-step="1">Next</button>
+          </div>
+        )}
       </div>
     </div>
   </dialog>
@@ -95,80 +79,29 @@ const views = [
 
   if (gallery) {
     const dialog = gallery.querySelector<HTMLDialogElement>('[data-photo-dialog]')!;
-    const lists = Array.from(gallery.querySelectorAll<HTMLUListElement>('[data-photo-list]'));
+    const frames = Array.from(gallery.querySelectorAll<HTMLAnchorElement>('[data-photo]'));
     const image = dialog.querySelector<HTMLImageElement>('[data-full-photo]')!;
     const title = dialog.querySelector<HTMLElement>('[data-photo-title]')!;
     const caption = dialog.querySelector<HTMLElement>('[data-photo-caption]')!;
-    const count = dialog.querySelector<HTMLElement>('[data-photo-count]')!;
+    const count = dialog.querySelector<HTMLElement>('[data-photo-count]');
+    const more = gallery.querySelector<HTMLButtonElement>('[data-more-prints]');
     let current = 0;
-    let frames: HTMLAnchorElement[] = [];
     let opener: HTMLAnchorElement | undefined;
 
-    const picker = gallery.querySelector<HTMLFieldSetElement>('[data-photo-picker]')!;
-    const panels = Array.from(gallery.querySelectorAll<HTMLElement>('[data-photo-view]'));
+    if (more) {
+      const batchSize = Number(more.dataset.morePrints);
+      let shown = batchSize;
+      frames.slice(shown).forEach((frame) => { frame.parentElement!.hidden = true; });
+      more.hidden = false;
 
-    function showView(id: string) {
-      panels.forEach((panel) => { panel.hidden = panel.dataset.photoView !== id; });
+      more.addEventListener('click', () => {
+        const revealed = frames.slice(shown, shown + batchSize);
+        revealed.forEach((frame) => { frame.parentElement!.hidden = false; });
+        shown += revealed.length;
+        more.hidden = shown >= frames.length;
+        revealed[0]?.focus();
+      });
     }
-
-    picker.addEventListener('change', (event) => {
-      if (event.target instanceof HTMLInputElement) showView(event.target.value);
-    });
-
-    const firstView = new URLSearchParams(window.location.search).get('photos') === 'collage' ? 'collage' : 'prints';
-    picker.querySelector<HTMLInputElement>(`input[value="${firstView}"]`)!.checked = true;
-    showView(firstView);
-    picker.hidden = false;
-
-    const reel = gallery.querySelector<HTMLElement>('[data-print-reel]')!;
-    const prints = Array.from(reel.querySelectorAll<HTMLElement>('.print-slot'));
-    const controls = gallery.querySelector<HTMLElement>('[data-print-controls]')!;
-    const previous = controls.querySelector<HTMLButtonElement>('[data-print-step="-1"]')!;
-    const next = controls.querySelector<HTMLButtonElement>('[data-print-step="1"]')!;
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let destination: number | undefined;
-
-    function updatePrintControls() {
-      const end = reel.scrollWidth - reel.clientWidth;
-      controls.hidden = end < 2;
-      reel.tabIndex = end < 2 ? -1 : 0;
-      previous.disabled = reel.scrollLeft < 2;
-      next.disabled = end - reel.scrollLeft < 2;
-      if (destination !== undefined && Math.abs(destination - reel.scrollLeft) < 2) destination = undefined;
-    }
-
-    function stepPrints(direction: number) {
-      const end = reel.scrollWidth - reel.clientWidth;
-      const start = prints[0].offsetLeft;
-      const position = destination ?? reel.scrollLeft;
-      const stops = prints.map((print) => Math.min(end, print.offsetLeft - start));
-      const target = direction > 0
-        ? stops.find((stop) => stop > position + 2)
-        : stops.findLast((stop) => stop < position - 2);
-      if (target === undefined) return;
-
-      destination = target;
-      reel.scrollTo({ left: target, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
-    }
-
-    previous.addEventListener('click', () => stepPrints(-1));
-    next.addEventListener('click', () => stepPrints(1));
-    reel.addEventListener('scroll', updatePrintControls, { passive: true });
-    reel.addEventListener('pointerdown', () => { destination = undefined; });
-    reel.addEventListener('wheel', () => { destination = undefined; }, { passive: true });
-    reel.addEventListener('keydown', (event) => {
-      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
-        if (controls.hidden) return;
-        event.preventDefault();
-        stepPrints(event.key === 'ArrowLeft' ? -1 : 1);
-      }
-    });
-    new ResizeObserver(() => {
-      destination = undefined;
-      updatePrintControls();
-    }).observe(reel);
-    updatePrintControls();
 
     function showPhoto(index: number) {
       current = (index + frames.length) % frames.length;
@@ -179,33 +112,30 @@ const views = [
       image.src = frame.href;
       title.textContent = frame.dataset.title ?? '';
       caption.textContent = frame.dataset.caption ?? '';
-      count.textContent = `${current + 1} of ${frames.length}`;
+      if (count) count.textContent = `${current + 1} of ${frames.length}`;
     }
 
-    lists.forEach((list) => {
-      const photosInView = Array.from(list.querySelectorAll<HTMLAnchorElement>('[data-photo]'));
-      photosInView.forEach((frame, index) => {
+    if (typeof dialog.showModal === 'function') {
+      frames.forEach((frame, index) => {
         frame.setAttribute('aria-haspopup', 'dialog');
         frame.addEventListener('click', (event) => {
           if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-          if (typeof dialog.showModal !== 'function') return;
 
           event.preventDefault();
           opener = frame;
-          frames = photosInView;
           showPhoto(index);
           dialog.scrollTop = 0;
           dialog.showModal();
         });
       });
-    });
+    }
 
     dialog.querySelectorAll<HTMLButtonElement>('[data-photo-step]').forEach((button) => {
       button.addEventListener('click', () => showPhoto(current + Number(button.dataset.photoStep)));
     });
 
     dialog.addEventListener('keydown', (event) => {
-      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      if (frames.length < 2 || (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight')) return;
       if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
       event.preventDefault();
       showPhoto(current + (event.key === 'ArrowLeft' ? -1 : 1));
@@ -214,8 +144,6 @@ const views = [
     dialog.addEventListener('click', (event) => {
       if (event.target === dialog) dialog.close();
     });
-    dialog.addEventListener('close', () => {
-      if (opener) opener.focus({ preventScroll: true });
-    });
+    dialog.addEventListener('close', () => opener?.focus({ preventScroll: true }));
   }
 </script>
