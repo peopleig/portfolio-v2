@@ -93,17 +93,19 @@ const {
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <header class="site-header wrap" id="top">
-      <a class="wordmark" href={sitePath()}>peopleig</a>
-      <button class="theme-toggle" type="button" role="switch" aria-checked="true" data-theme-toggle hidden>
-        Dark mode
-        <span class="theme-toggle-track" aria-hidden="true"></span>
-      </button>
-      <nav aria-label="Main navigation">
-        <a href={sitePath('#work')}>Work</a>
-        <a href={sitePath('#photography')}>Photography</a>
-        <a href={sitePath('#writing')}>Writing</a>
-      </nav>
+    <header class="site-masthead" id="top">
+      <div class="site-header wrap">
+        <a class="wordmark" href={sitePath()}>peopleig</a>
+        <button class="theme-toggle" type="button" role="switch" aria-checked="true" data-theme-toggle hidden>
+          Dark mode
+          <span class="theme-toggle-track" aria-hidden="true"></span>
+        </button>
+        <nav aria-label="Main navigation">
+          <a href={sitePath('#work')}>Work</a>
+          <a href={sitePath('#photography')}>Photography</a>
+          <a href={sitePath('#writing')}>Writing</a>
+        </nav>
+      </div>
     </header>
 
     <main id="main" tabindex="-1">
@@ -115,5 +117,37 @@ const {
         {socials.map((social) => <a href={social.href}>{social.label}</a>)}
       </nav>
     </footer>
+
+    <script>
+      const root = document.documentElement;
+      const masthead = document.querySelector<HTMLElement>('.site-masthead');
+
+      if (masthead) {
+        const hideDistance = 14;
+        const revealDistance = 7;
+        const scrollPosition = () => Math.min(Math.max(window.scrollY, 0), root.scrollHeight - root.clientHeight);
+        let turnPoint = scrollPosition();
+
+        // Allow in-page links to clear the masthead at its current height.
+        new ResizeObserver(() => {
+          root.style.setProperty('--header-height', `${masthead.offsetHeight}px`);
+        }).observe(masthead);
+
+        window.addEventListener('scroll', () => {
+          const position = scrollPosition();
+          const hidden = masthead.hasAttribute('data-header-hidden');
+          // Measure from the most recent high or low point to ignore small reversals.
+          turnPoint = hidden ? Math.max(turnPoint, position) : Math.min(turnPoint, position);
+
+          if (position <= hideDistance || (hidden && turnPoint - position >= revealDistance)) {
+            masthead.removeAttribute('data-header-hidden');
+            turnPoint = position;
+          } else if (!hidden && position - turnPoint >= hideDistance) {
+            masthead.setAttribute('data-header-hidden', '');
+            turnPoint = position;
+          }
+        }, { passive: true });
+      }
+    </script>
   </body>
 </html>
