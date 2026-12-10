@@ -377,51 +377,6 @@ h1, h2, h3, h4 { margin: 0; line-height: 1.07; text-wrap: balance; }
 .project-summary { grid-area: 2 / 1 / auto / -1; color: var(--muted); font-size: .94rem; line-height: 1.45; overflow-wrap: anywhere; }
 .project-open { grid-area: 1 / 2; color: var(--muted); font-size: 1.35rem; line-height: 1; }
 
-.photo-board { max-width: 46rem; }
-
-.print-board {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(.65rem, 2vw, 1.25rem);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.print-slot { min-width: 0; }
-
-.photo-print {
-  display: block;
-  height: 100%;
-  padding: clamp(.32rem, .88vw, .6rem);
-  border: 1px solid var(--line);
-  border-radius: .2rem;
-  background: var(--background);
-  cursor: zoom-in;
-  text-decoration: none;
-  transition: border-color 160ms ease;
-}
-
-.photo-print:hover { border-color: var(--rule); }
-
-.photo-print img {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 4 / 3;
-  background: var(--image-tray);
-  object-fit: contain;
-}
-
-.photo-print span {
-  display: block;
-  margin: .55rem .125rem .24rem;
-  font-size: .875rem;
-  line-height: 1.3;
-  overflow-wrap: anywhere;
-}
-
-.print-board-actions:has(button:not([hidden])) { margin-top: 1.25rem; }
-
 .reading-spread {
   display: grid;
   grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
@@ -519,16 +474,6 @@ dialog::backdrop { background: var(--dialog-backdrop); }
 .text-button span { margin-inline-start: .15rem; }
 .preview-note { font-size: .93rem; color: var(--muted); }
 
-.photo-dialog { width: min(calc(100% - 1.5rem), 61rem); }
-.photo-viewer { padding: clamp(.85rem, 2.8vw, 1.65rem); }
-.photo-display { display: grid; place-items: center; background: var(--image-tray); border-radius: .5rem; padding: .55rem; }
-.photo-display img { width: auto; height: auto; max-height: min(57dvh, 35rem); object-fit: contain; }
-.photo-story { padding: 1rem .15rem 0; }
-.photo-story h3 { font-size: clamp(1.4rem, 4vw, 2rem); letter-spacing: -.035em; }
-.photo-story p { margin-top: .35rem; }
-.photo-count { color: var(--muted); font-variant-numeric: tabular-nums; }
-.gallery-controls { display: flex; align-items: center; justify-content: space-between; gap: .45rem; margin-top: .75rem; }
-
 .inner-page { padding-block: 2rem clamp(3rem, 6vw, 5.5rem); }
 .return-link { display: inline-flex; align-items: center; min-height: 44px; }
 .reading-page, .standalone-project { width: min(100%, 42rem); margin: 1.5rem auto 0; }
@@ -567,10 +512,6 @@ dialog::backdrop { background: var(--dialog-backdrop); }
   .site-menu-toggle:not([hidden]) + nav a { padding-inline: .7rem; }
 }
 
-@media (max-width: 44rem) {
-  .print-board { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-
 @media (max-width: 40rem) {
   .project-index, .reading-spread { grid-template-columns: minmax(0, 1fr); }
   .project-entry { min-height: 5.25rem; }
@@ -585,12 +526,4 @@ dialog::backdrop { background: var(--dialog-backdrop); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0s !important; }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .photo-dialog[open] .photo-viewer { animation: open-print 180ms ease-out; }
-
-  @keyframes open-print {
-    from { opacity: 0; transform: translateY(.25rem) scale(.975); }
-  }
 }
