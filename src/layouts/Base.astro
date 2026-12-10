@@ -96,7 +96,10 @@ const {
     <header class="site-masthead" id="top">
       <div class="site-header wrap">
         <a class="wordmark" href={sitePath()}>peopleig</a>
-        <nav aria-label="Main navigation">
+        <button class="site-menu-toggle" type="button" aria-label="Navigation menu" aria-controls="site-navigation" aria-expanded="false" hidden>
+          <span aria-hidden="true"></span>
+        </button>
+        <nav id="site-navigation" aria-label="Main navigation">
           <a href={sitePath('#work')}>Work</a>
           <a href={sitePath('#photography')}>Photography</a>
           <a href={sitePath('#writing')}>Writing</a>
@@ -120,6 +123,37 @@ const {
     <script>
       const root = document.documentElement;
       const masthead = document.querySelector<HTMLElement>('.site-masthead');
+      const menuToggle = masthead?.querySelector<HTMLButtonElement>('.site-menu-toggle');
+      const navigation = masthead?.querySelector<HTMLElement>('#site-navigation');
+
+      if (menuToggle && navigation) {
+        const compactHeader = matchMedia('(width < 720px)');
+        const menuIsOpen = () => menuToggle.getAttribute('aria-expanded') === 'true';
+        const setMenuOpen = (open: boolean) => menuToggle.setAttribute('aria-expanded', String(open));
+
+        const closeOutsideMenu = (event: Event) => {
+          const path = event.composedPath();
+          if (menuIsOpen() && !path.includes(menuToggle) && !path.includes(navigation)) setMenuOpen(false);
+        };
+
+        menuToggle.hidden = false;
+        menuToggle.addEventListener('click', () => setMenuOpen(!menuIsOpen()));
+        navigation.addEventListener('click', (event) => {
+          if (event.target instanceof Element && event.target.closest('a')) setMenuOpen(false);
+        });
+        document.addEventListener('click', closeOutsideMenu);
+        document.addEventListener('focusin', closeOutsideMenu);
+        document.addEventListener('keydown', (event) => {
+          if (event.key !== 'Escape' || !menuIsOpen()) return;
+          event.preventDefault();
+          setMenuOpen(false);
+          menuToggle.focus({ preventScroll: true });
+        });
+        compactHeader.addEventListener('change', (event) => {
+          if (event.matches && navigation.contains(document.activeElement)) menuToggle.focus({ preventScroll: true });
+          setMenuOpen(false);
+        });
+      }
 
       if (masthead) {
         const hideDistance = 14;
