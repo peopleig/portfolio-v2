@@ -126,6 +126,57 @@ h1, h2, h3, h4 { margin: 0; line-height: 1.07; text-wrap: balance; }
 .theme-toggle[aria-checked='true'] .theme-toggle-track { border-color: var(--rule); background: var(--rule); }
 .theme-toggle[aria-checked='true'] .theme-toggle-track::after { background: var(--background); transform: translateX(.82rem); }
 
+@media (prefers-reduced-motion: no-preference) {
+  [data-theme-glitch] {
+    --glitch-duration: 320ms;
+    --glitch-cyan: #20bbdf;
+    --glitch-pink: #ec397c;
+  }
+
+  [data-theme-glitch] :is(.site-header, main > .wrap, .site-footer) {
+    animation: theme-glitch-shake var(--glitch-duration) steps(1, end);
+  }
+
+  [data-theme-glitch] :is(.wordmark, main h1, main h2) {
+    animation: theme-glitch-fringe var(--glitch-duration) steps(1, end);
+  }
+
+  [data-theme-glitch] body::after {
+    position: fixed;
+    z-index: 3;
+    inset: 0;
+    background: linear-gradient(to bottom,
+      transparent 0 23%, var(--glitch-cyan) 23% 23.5%,
+      transparent 23.5% 55%, var(--glitch-pink) 55% 55.8%,
+      transparent 55.8% 74%, var(--glitch-cyan) 74% 74.3%,
+      transparent 74.3% 100%);
+    pointer-events: none;
+    content: '';
+    animation: theme-glitch-slices var(--glitch-duration) ease-out;
+  }
+
+  @keyframes theme-glitch-shake {
+    0% { transform: translate(-3px, 1px) skewX(-.35deg); }
+    16% { transform: translate(3px, -1px) skewX(.3deg); }
+    33% { transform: translateX(-2px); }
+    49% { transform: translateX(1px); }
+    68%, 100% { transform: none; }
+  }
+
+  @keyframes theme-glitch-fringe {
+    0% { text-shadow: 3px 0 var(--glitch-cyan), -3px 0 var(--glitch-pink); }
+    25% { text-shadow: -2px 0 var(--glitch-cyan), 2px 0 var(--glitch-pink); }
+    52% { text-shadow: 1px 0 var(--glitch-cyan), -1px 0 var(--glitch-pink); }
+    78%, 100% { text-shadow: none; }
+  }
+
+  @keyframes theme-glitch-slices {
+    0% { opacity: .52; transform: translateY(-7px); }
+    28% { opacity: .27; transform: translateY(6px); }
+    100% { opacity: 0; transform: translateY(2px); }
+  }
+}
+
 .hero { padding-block: clamp(3.5rem, 8.6vw, 7.25rem) clamp(3.5rem, 7.7vw, 6.5rem); }
 
 .hero h1 {

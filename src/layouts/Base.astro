@@ -54,14 +54,29 @@ const {
 
         document.addEventListener('DOMContentLoaded', () => {
           const toggle = document.querySelector('[data-theme-toggle]');
+          const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
           toggle.setAttribute('aria-checked', String(root.dataset.theme === 'dark'));
           toggle.hidden = false;
+
+          document.body.addEventListener('animationend', (event) => {
+            if (event.animationName === 'theme-glitch-slices') root.removeAttribute('data-theme-glitch');
+          });
+          reducedMotion.addEventListener('change', () => root.removeAttribute('data-theme-glitch'));
 
           toggle.addEventListener('click', () => {
             const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
             applyTheme(theme);
             saveTheme(theme);
             toggle.setAttribute('aria-checked', String(theme === 'dark'));
+
+            if (!reducedMotion.matches) {
+              if (root.hasAttribute('data-theme-glitch')) {
+                root.removeAttribute('data-theme-glitch');
+                // Restart the CSS animations when the switch is clicked again mid-glitch.
+                void root.offsetWidth;
+              }
+              root.setAttribute('data-theme-glitch', '');
+            }
 
             const current = new URL(location.href);
             if (current.searchParams.has('theme')) {
