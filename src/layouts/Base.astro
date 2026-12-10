@@ -1,5 +1,6 @@
 ---
 import '@fontsource-variable/roboto-mono/wght.css';
+import favicon from '../../assets/icons/favicon.svg?url';
 import '../styles/global.css';
 import { contactEmail, socials } from '../content/portfolio';
 import { sitePath } from '../lib/paths';
@@ -104,7 +105,7 @@ const {
       })();
     </script>
     <meta name="description" content={description} />
-    <link rel="icon" href="data:," />
+    <link rel="icon" type="image/svg+xml" sizes="any" href={favicon} />
     <title>{title}</title>
   </head>
   <body>
