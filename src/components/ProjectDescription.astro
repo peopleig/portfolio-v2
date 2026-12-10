@@ -15,7 +15,7 @@ const { project } = Astro.props;
   {project.links.length > 0 && (
     <div class="project-links">
       {project.links.map((link) => link.href.startsWith('https://github.com/') ? (
-        <a class="icon-link" href={link.href} aria-label={link.label}>
+        <a class="icon-link" href={link.href} target="_blank" rel="noopener" aria-label={link.label}>
           <span class="link-icon link-icon--github" aria-hidden="true"></span>
         </a>
       ) : <a href={link.href}>{link.label}</a>)}

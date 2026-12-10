@@ -117,8 +117,8 @@ const {
           <span aria-hidden="true"></span>
         </button>
         <nav id="site-navigation" aria-label="Main navigation">
-          <a href={sitePath('#work')}>Work</a>
-          <a href={sitePath('#photography')}>Photography</a>
+          <a href={sitePath('#work')}>Stuff</a>
+          <a href={sitePath('#photography')}>Photos</a>
           <a href={sitePath('#literature')}>Literature</a>
           <a href="#contact">Contact</a>
         </nav>
@@ -139,13 +139,13 @@ const {
       <h2 class="contact-title">Contact</h2>
       <div class="contact-email">
         <span class="contact-address">{contactEmail}</span>
-        <a class="icon-link" href={`mailto:${contactEmail}`} aria-label={`Email ${contactEmail}`}>
+        <a class="icon-link" href={`mailto:${contactEmail}`} target="_blank" rel="noopener" aria-label={`Email ${contactEmail}`}>
           <span class="link-icon link-icon--mail" aria-hidden="true"></span>
         </a>
       </div>
       <nav aria-label="Social links">
         {socials.map((social) => (
-          <a class="icon-link" href={social.href} aria-label={social.label}>
+          <a class="icon-link" href={social.href} target="_blank" rel="noopener" aria-label={social.label}>
             <span class:list={['link-icon', `link-icon--${social.icon}`]} aria-hidden="true"></span>
           </a>
         ))}
@@ -153,6 +153,8 @@ const {
     </footer>
 
     <script>
+      import '../lib/selection-glitch';
+
       const root = document.documentElement;
       const masthead = document.querySelector<HTMLElement>('.site-masthead');
       const menuToggle = masthead?.querySelector<HTMLButtonElement>('.site-menu-toggle');

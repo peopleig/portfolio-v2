@@ -11,6 +11,10 @@
   --image-tray: #f2f1ee;
   --dialog-backdrop: #00000078;
   --dialog-shadow: #0000002e;
+  --selection-background: #000;
+  --selection-ink: #fff;
+  --glitch-red: #ed394d;
+  --glitch-blue: #248fff;
   --wrap: 66rem;
   --side: clamp(1.125rem, 4.4vw, 3rem);
   font: 16px / 1.55 'Roboto Mono Variable', monospace;
@@ -33,6 +37,52 @@
   --image-tray: #050505;
   --dialog-backdrop: #000000c4;
   --dialog-shadow: #000000a6;
+  --selection-background: #fff;
+  --selection-ink: #000;
+}
+
+@media (forced-colors: none) {
+  ::selection {
+    background: var(--selection-background);
+    color: var(--selection-ink);
+    text-shadow: none;
+  }
+}
+
+.selection-glitch {
+  position: fixed;
+  z-index: 3;
+  inset: 0;
+  overflow: clip;
+  pointer-events: none;
+  user-select: none;
+}
+
+.selection-edge { position: absolute; }
+
+.selection-edge::before, .selection-edge::after {
+  position: absolute;
+  width: min(1.25rem, calc(100% + 3px));
+  height: 54%;
+  content: '';
+}
+
+.selection-edge::before {
+  top: -1px;
+  left: -3px;
+  background: var(--glitch-red);
+  clip-path: polygon(0 0, 100% 0, 100% 1px, 3px 1px, 3px 100%, 0 100%);
+}
+
+.selection-edge::after {
+  right: -3px;
+  bottom: -1px;
+  background: var(--glitch-blue);
+  clip-path: polygon(calc(100% - 3px) 0, 100% 0, 100% 100%, 0 100%, 0 calc(100% - 1px), calc(100% - 3px) calc(100% - 1px));
+}
+
+@media (forced-colors: active) {
+  .selection-glitch { display: none; }
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -184,12 +234,10 @@ h1, h2, h3, h4 { margin: 0; line-height: 1.07; text-wrap: balance; }
 
 @media (hover: hover) and (pointer: fine) {
   :is(.site-header nav a, .piece-entry, .project-links a, .icon-link):hover {
-    --link-glitch-red: #ed394d;
-    --link-glitch-blue: #248fff;
     background: #000;
     color: #fff;
-    box-shadow: -3px -1px var(--link-glitch-red), 3px 1px var(--link-glitch-blue);
-    text-shadow: -1px 0 var(--link-glitch-red), 1px 0 var(--link-glitch-blue);
+    box-shadow: -3px -1px var(--glitch-red), 3px 1px var(--glitch-blue);
+    text-shadow: -1px 0 var(--glitch-red), 1px 0 var(--glitch-blue);
   }
 
   :root[data-theme='dark'] :is(.site-header nav a, .piece-entry, .project-links a, .icon-link):hover { background: #fff; color: #000; }
