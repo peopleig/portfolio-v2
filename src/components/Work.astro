@@ -45,10 +45,12 @@ import ProjectDescription from './ProjectDescription.astro';
 
     <dialog class="project-dialog" aria-labelledby="project-title" data-project-dialog>
       <div class="project-sheet">
-        <form method="dialog" class="dialog-controls">
-          <button class="text-button" autofocus>Close <span aria-hidden="true">×</span></button>
-        </form>
-        <h2 id="project-title" data-project-title></h2>
+        <header class="dialog-heading">
+          <h2 id="project-title" data-project-title></h2>
+          <form method="dialog">
+            <button class="text-button dialog-close" aria-label="Close" autofocus>×</button>
+          </form>
+        </header>
         <div data-project-content></div>
       </div>
     </dialog>

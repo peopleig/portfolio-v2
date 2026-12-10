@@ -184,7 +184,7 @@ h1, h2, h3, h4 { margin: 0; line-height: 1.07; text-wrap: balance; }
 :root[data-theme='dark'] .theme-tooltip { background: #000; color: #fff; }
 
 @media (hover: hover) and (pointer: fine) {
-  :is(.site-header nav a, .piece-entry):hover {
+  :is(.site-header nav a, .piece-entry, .project-links a):hover {
     --link-glitch-red: #ed394d;
     --link-glitch-blue: #248fff;
     background: #000;
@@ -193,7 +193,7 @@ h1, h2, h3, h4 { margin: 0; line-height: 1.07; text-wrap: balance; }
     text-shadow: -1px 0 var(--link-glitch-red), 1px 0 var(--link-glitch-blue);
   }
 
-  :root[data-theme='dark'] :is(.site-header nav a, .piece-entry):hover { background: #fff; color: #000; }
+  :root[data-theme='dark'] :is(.site-header nav a, .piece-entry, .project-links a):hover { background: #fff; color: #000; }
   .site-menu-toggle:hover { background: var(--control-hover); }
 
   .theme-control:not([data-tooltip-dismissed]) .theme-toggle:focus-visible + .theme-tooltip,
@@ -400,11 +400,14 @@ dialog::backdrop { background: var(--dialog-backdrop); }
 }
 
 .project-sheet h1, .project-sheet h2 {
-  margin-bottom: .95rem;
+  margin: 0;
   font-size: clamp(2rem, 6vw, 3.25rem);
   letter-spacing: -.055em;
   font-weight: 700;
+  overflow-wrap: anywhere;
 }
+
+.project-sheet > :is(h1, .dialog-heading) { margin-bottom: .95rem; }
 
 .project-description > * + * { margin-top: .75rem; }
 .project-lead { font-size: 1.15rem; font-weight: 650; }
@@ -420,11 +423,15 @@ dialog::backdrop { background: var(--dialog-backdrop); }
   border: 1px solid var(--rule);
   background: var(--surface);
   font-weight: 650;
+  text-decoration: none;
 }
 
-.project-links a:hover { background: var(--control-hover); }
-
-.dialog-controls { display: flex; justify-content: flex-end; margin-bottom: .65rem; }
+.dialog-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: .85rem;
+}
 
 .text-button {
   min-height: 44px;
@@ -437,6 +444,7 @@ dialog::backdrop { background: var(--dialog-backdrop); }
 
 .text-button:hover { background: var(--control-hover); }
 .text-button span { margin-inline-start: .15rem; }
+.dialog-close { display: grid; place-items: center; inline-size: 44px; padding: 0; font-size: 1.45rem; line-height: 1; }
 .preview-note { font-size: .93rem; color: var(--muted); }
 
 .inner-page { padding-block: 2rem clamp(3rem, 6vw, 5.5rem); }

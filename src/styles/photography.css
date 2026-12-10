@@ -60,13 +60,6 @@
 .photo-dialog { width: min(calc(100% - 1.5rem), 61rem); }
 .photo-viewer { display: grid; gap: .85rem; padding: clamp(.85rem, 2.8vw, 1.65rem); }
 
-.photo-viewer-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: .85rem;
-}
-
 .photo-viewer-header h3 { font-size: clamp(1.4rem, 4vw, 2rem); letter-spacing: -.035em; }
 .photo-viewer-header .photo-count { margin-top: .2rem; }
 .photo-count { color: var(--muted); font-size: .85rem; font-variant-numeric: tabular-nums; white-space: nowrap; }

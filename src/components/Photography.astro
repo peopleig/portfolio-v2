@@ -57,13 +57,13 @@ const collections = await Promise.all(photoCollections.map(async ({ name, photos
 
   <dialog class="photo-dialog" aria-labelledby="photo-title" data-photo-dialog data-slides={JSON.stringify(slides)}>
     <div class="photo-viewer">
-      <header class="photo-viewer-header">
+      <header class="dialog-heading photo-viewer-header">
         <div aria-live="polite" aria-atomic="true">
           <h3 id="photo-title" data-photo-title></h3>
           <p class="photo-count" data-collection-count></p>
         </div>
         <form method="dialog">
-          <button class="text-button" autofocus>Close <span aria-hidden="true">×</span></button>
+          <button class="text-button dialog-close" aria-label="Close" autofocus>×</button>
         </form>
       </header>
       <div class="photo-display" data-photo-display>
