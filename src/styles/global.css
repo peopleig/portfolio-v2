@@ -128,7 +128,8 @@ h1, h2, h3, h4 { margin: 0; line-height: 1.07; text-wrap: balance; }
 
 @media (prefers-reduced-motion: no-preference) {
   [data-theme-glitch] {
-    --glitch-duration: 320ms;
+    --glitch-duration: 540ms;
+    --glitch-shift: clamp(8px, 1.2vw, 16px);
     --glitch-cyan: #20bbdf;
     --glitch-pink: #ec397c;
   }
@@ -145,35 +146,48 @@ h1, h2, h3, h4 { margin: 0; line-height: 1.07; text-wrap: balance; }
     position: fixed;
     z-index: 3;
     inset: 0;
-    background: linear-gradient(to bottom,
-      transparent 0 23%, var(--glitch-cyan) 23% 23.5%,
-      transparent 23.5% 55%, var(--glitch-pink) 55% 55.8%,
-      transparent 55.8% 74%, var(--glitch-cyan) 74% 74.3%,
-      transparent 74.3% 100%);
+    background:
+      linear-gradient(90deg, var(--glitch-cyan) 0 86%, transparent 86% 91%, var(--glitch-cyan) 91%) 0 21% / 74% .26rem no-repeat,
+      linear-gradient(var(--glitch-pink), var(--glitch-pink)) 0 22.7% / 60% .13rem no-repeat,
+      linear-gradient(90deg, var(--glitch-pink) 0 22%, transparent 22% 29%, var(--glitch-pink) 29%) 0 52% / 69% .36rem no-repeat,
+      linear-gradient(var(--glitch-cyan), var(--glitch-cyan)) 0 73% / 66% .16rem no-repeat;
     pointer-events: none;
     content: '';
-    animation: theme-glitch-slices var(--glitch-duration) ease-out;
+    animation: theme-glitch-slices var(--glitch-duration) steps(1, end);
   }
 
   @keyframes theme-glitch-shake {
-    0% { transform: translate(-3px, 1px) skewX(-.35deg); }
-    16% { transform: translate(3px, -1px) skewX(.3deg); }
-    33% { transform: translateX(-2px); }
-    49% { transform: translateX(1px); }
-    68%, 100% { transform: none; }
+    0% { transform: translateX(calc(var(--glitch-shift) * -.55)); }
+    9% { transform: translateX(var(--glitch-shift)); }
+    20% { transform: translateX(calc(var(--glitch-shift) * -.85)); }
+    30% { transform: translateX(calc(var(--glitch-shift) * .4)); }
+    43% { transform: translateX(calc(var(--glitch-shift) * -.48)); }
+    55% { transform: translateX(calc(var(--glitch-shift) * .64)); }
+    65% { transform: translateX(-2px); }
+    75% { transform: translateX(2px); }
+    86%, 100% { transform: none; }
   }
 
   @keyframes theme-glitch-fringe {
-    0% { text-shadow: 3px 0 var(--glitch-cyan), -3px 0 var(--glitch-pink); }
-    25% { text-shadow: -2px 0 var(--glitch-cyan), 2px 0 var(--glitch-pink); }
-    52% { text-shadow: 1px 0 var(--glitch-cyan), -1px 0 var(--glitch-pink); }
-    78%, 100% { text-shadow: none; }
+    0%, 20% { text-shadow: 6px 0 var(--glitch-cyan), -5px 0 var(--glitch-pink); }
+    9%, 30% { text-shadow: -5px 0 var(--glitch-cyan), 7px 0 var(--glitch-pink); }
+    43% { text-shadow: 3px 0 var(--glitch-cyan), -3px 0 var(--glitch-pink); }
+    55% { text-shadow: -4px 0 var(--glitch-cyan), 5px 0 var(--glitch-pink); }
+    65% { text-shadow: 2px 0 var(--glitch-cyan), -2px 0 var(--glitch-pink); }
+    75% { text-shadow: -1px 0 var(--glitch-cyan), 1px 0 var(--glitch-pink); }
+    86%, 100% { text-shadow: none; }
   }
 
   @keyframes theme-glitch-slices {
-    0% { opacity: .52; transform: translateY(-7px); }
-    28% { opacity: .27; transform: translateY(6px); }
-    100% { opacity: 0; transform: translateY(2px); }
+    0% { opacity: .45; background-position-x: -48px, -20px, 106%, 28%; }
+    9% { opacity: .72; background-position-x: 105%, 115%, -36px, 108%; }
+    20% { opacity: .55; background-position-x: -34px, -16px, 78%, -20px; }
+    30% { opacity: .32; background-position-x: 78%, 92%, 12%, 72%; }
+    43% { opacity: .25; background-position-x: 15%, 18%, 73%, 18%; }
+    55% { opacity: .42; background-position-x: 92%, 100%, 9%, 90%; }
+    65% { opacity: .18; background-position-x: 20%, 23%, 55%, 15%; }
+    75% { opacity: .09; background-position-x: 61%, 65%, 22%, 58%; }
+    86%, 100% { opacity: 0; }
   }
 }
 
