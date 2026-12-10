@@ -96,15 +96,14 @@ const {
     <header class="site-masthead" id="top">
       <div class="site-header wrap">
         <a class="wordmark" href={sitePath()}>peopleig</a>
-        <button class="theme-toggle" type="button" role="switch" aria-checked="true" data-theme-toggle hidden>
-          Dark mode
-          <span class="theme-toggle-track" aria-hidden="true"></span>
-        </button>
         <nav aria-label="Main navigation">
           <a href={sitePath('#work')}>Work</a>
           <a href={sitePath('#photography')}>Photography</a>
           <a href={sitePath('#writing')}>Writing</a>
         </nav>
+        <button class="theme-toggle" type="button" role="switch" aria-label="Dark mode" aria-checked="true" data-theme-toggle hidden>
+          <span class="theme-spider" aria-hidden="true"></span>
+        </button>
       </div>
     </header>
 
