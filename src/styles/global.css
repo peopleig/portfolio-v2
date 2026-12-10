@@ -313,7 +313,7 @@ h1, h2, h3, h4 { margin: 0; line-height: 1.07; text-wrap: balance; }
 }
 
 .page-section {
-  padding-block: clamp(2.3rem, 5.9vw, 4.75rem);
+  padding-block: clamp(1.25rem, 3.2vw, 2.4rem) clamp(2.3rem, 5.9vw, 4.75rem);
   border-top: 1px solid var(--rule);
   scroll-margin-top: 1.2rem;
 }
