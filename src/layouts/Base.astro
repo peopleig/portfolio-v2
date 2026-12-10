@@ -16,11 +16,62 @@ const {
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#fffefa" />
+    <meta name="theme-color" content="#000000" />
+    <script is:inline>
+      (() => {
+        const root = document.documentElement;
+        const themeColor = document.querySelector('meta[name="theme-color"]');
+        const storageKey = 'portfolio-theme';
+
+        function applyTheme(theme) {
+          root.dataset.theme = theme;
+          themeColor.content = theme === 'dark' ? '#000000' : '#fffefa';
+        }
+
+        function saveTheme(theme) {
+          try {
+            localStorage.setItem(storageKey, theme);
+          } catch {
+            // The switch still works on the current page without storage.
+          }
+        }
+
+        const requested = new URLSearchParams(location.search).get('theme');
+        if (requested === 'light' || requested === 'dark') {
+          applyTheme(requested);
+          saveTheme(requested);
+        } else {
+          try {
+            if (localStorage.getItem(storageKey) === 'light') applyTheme('light');
+          } catch {
+            // Dark mode is already set in the HTML.
+          }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+          const toggle = document.querySelector('[data-theme-toggle]');
+          toggle.setAttribute('aria-checked', String(root.dataset.theme === 'dark'));
+          toggle.hidden = false;
+
+          toggle.addEventListener('click', () => {
+            const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+            applyTheme(theme);
+            saveTheme(theme);
+            toggle.setAttribute('aria-checked', String(theme === 'dark'));
+
+            const current = new URL(location.href);
+            if (current.searchParams.has('theme')) {
+              current.searchParams.delete('theme');
+              history.replaceState(history.state, '', current);
+            }
+          });
+        }, { once: true });
+      })();
+    </script>
     <meta name="description" content={description} />
     <link rel="icon" href="data:," />
     <title>{title}</title>
@@ -29,6 +80,10 @@ const {
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header wrap" id="top">
       <a class="wordmark" href={sitePath()}>Prachet Patel</a>
+      <button class="theme-toggle" type="button" role="switch" aria-checked="true" data-theme-toggle hidden>
+        Dark mode
+        <span class="theme-toggle-track" aria-hidden="true"></span>
+      </button>
       <nav aria-label="Main navigation">
         <a href={sitePath('#work')}>Work</a>
         <a href={sitePath('#photography')}>Photography</a>
