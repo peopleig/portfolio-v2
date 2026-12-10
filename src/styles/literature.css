@@ -45,21 +45,21 @@
 .favourite-books li { padding-block: .5rem; font-size: .9rem; }
 
 .current-read {
-  --reading-paper: #171b15;
-  --reading-veil: rgb(23 27 21 / .96);
-  --reading-tail: rgb(23 27 21 / .12);
+  --reading-paper: #1b1914;
+  --reading-veil: rgb(27 25 20 / .96);
+  --reading-tail: rgb(27 25 20 / .12);
   grid-area: reading;
   padding: clamp(1rem, 3vw, 1.4rem);
   border: 1px solid var(--line);
   border-radius: .75rem;
   background: linear-gradient(105deg, var(--reading-veil) 15%, var(--reading-tail) 100%),
-    url('../../assets/patterns/daisies.svg') center / cover no-repeat var(--reading-paper);
+    url('../../assets/patterns/roses.svg') center / cover no-repeat var(--reading-paper);
 }
 
 :root[data-theme='light'] .current-read {
-  --reading-paper: #e7e8d9;
-  --reading-veil: rgb(231 232 217 / .97);
-  --reading-tail: rgb(231 232 217 / .12);
+  --reading-paper: #eee8d8;
+  --reading-veil: rgb(238 232 216 / .97);
+  --reading-tail: rgb(238 232 216 / .12);
 }
 
 .current-read cite { font-size: clamp(1.1rem, 2.5vw, 1.65rem); font-weight: 650; line-height: 1.2; }
