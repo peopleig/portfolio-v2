@@ -54,9 +54,25 @@ const {
 
         document.addEventListener('DOMContentLoaded', () => {
           const toggle = document.querySelector('[data-theme-toggle]');
+          const tooltip = document.getElementById('theme-tooltip');
+          const control = toggle.parentElement;
           const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-          toggle.setAttribute('aria-checked', String(root.dataset.theme === 'dark'));
+
+          function updateThemeControl(theme) {
+            const dark = theme === 'dark';
+            toggle.setAttribute('aria-checked', String(dark));
+            tooltip.textContent = dark ? 'Light Mode' : 'Dark Mode';
+          }
+
+          updateThemeControl(root.dataset.theme);
           toggle.hidden = false;
+
+          const resetTooltip = () => control.removeAttribute('data-tooltip-dismissed');
+          control.addEventListener('pointerenter', resetTooltip);
+          toggle.addEventListener('focus', resetTooltip);
+          document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') control.setAttribute('data-tooltip-dismissed', '');
+          });
 
           document.body.addEventListener('animationend', (event) => {
             if (event.animationName === 'theme-glitch-slices') root.removeAttribute('data-theme-glitch');
@@ -67,7 +83,7 @@ const {
             const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
             applyTheme(theme);
             saveTheme(theme);
-            toggle.setAttribute('aria-checked', String(theme === 'dark'));
+            updateThemeControl(theme);
 
             if (!reducedMotion.matches) {
               if (root.hasAttribute('data-theme-glitch')) {
@@ -104,9 +120,12 @@ const {
           <a href={sitePath('#photography')}>Photography</a>
           <a href={sitePath('#writing')}>Writing</a>
         </nav>
-        <button class="theme-toggle" type="button" role="switch" aria-label="Dark mode" aria-checked="true" data-theme-toggle hidden>
-          <span class="theme-spider" aria-hidden="true"></span>
-        </button>
+        <div class="theme-control">
+          <button class="theme-toggle" type="button" role="switch" aria-label="Dark mode" aria-checked="true" aria-describedby="theme-tooltip" data-theme-toggle hidden>
+            <span class="theme-spider" aria-hidden="true"></span>
+          </button>
+          <span class="theme-tooltip" id="theme-tooltip" role="tooltip">Light Mode</span>
+        </div>
       </div>
     </header>
 
