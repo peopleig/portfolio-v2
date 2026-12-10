@@ -1,19 +1,8 @@
 ---
-import type { MarkdownInstance } from 'astro';
 import Base from '../layouts/Base.astro';
+import Literature from '../components/Literature.astro';
 import Photography from '../components/Photography.astro';
 import Work from '../components/Work.astro';
-import { reading } from '../content/portfolio';
-
-type WritingEntry = {
-  title: string;
-  description: string;
-  order: number;
-};
-
-const pieces = Object.values(
-  import.meta.glob<MarkdownInstance<WritingEntry>>('./writing/*.md', { eager: true }),
-).sort((a, b) => a.frontmatter.order - b.frontmatter.order);
 ---
 
 <Base>
@@ -26,37 +15,6 @@ const pieces = Object.values(
     <Work />
     <Photography />
 
-    <section class="page-section writing-section" id="writing" aria-labelledby="writing-title">
-      <h2 id="writing-title">Writing &amp; books</h2>
-      <div class="reading-spread">
-        <div class="writing-index">
-          <h3 id="pieces-title">Pieces</h3>
-          <ul aria-labelledby="pieces-title">
-            {pieces.map(({ frontmatter, url }) => (
-              <li>
-                <a class="piece-entry" href={url}>
-                  <h4>{frontmatter.title}</h4>
-                  <p>{frontmatter.description}</p>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div class="reading-notes">
-          <div>
-            <h3>Reading right now</h3>
-            <p class="current-book"><cite>{reading.current}</cite> <span>by {reading.author}</span></p>
-          </div>
-          <div>
-            <h3>A few favourites</h3>
-            <ul class="favourite-books">
-              {reading.favourites.map((book) => (
-                <li><cite>{book}</cite></li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
+    <Literature />
   </div>
 </Base>

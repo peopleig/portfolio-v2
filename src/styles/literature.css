@@ -1,0 +1,80 @@
+.literature-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: 'pieces' 'reading' 'favourites';
+  align-items: start;
+  gap: clamp(1.25rem, 4vw, 2.25rem);
+  max-width: 60rem;
+}
+
+.literature-layout h3 {
+  margin-bottom: .8rem;
+  color: var(--muted);
+  font-size: .9rem;
+  font-weight: 620;
+}
+
+.literature-pieces { grid-area: pieces; }
+.piece-list, .favourite-books { margin: 0; padding: 0; list-style: none; }
+.piece-list li, .favourite-books li { border-top: 1px solid var(--line); }
+
+.piece-entry {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 44px;
+  padding: .65rem .5rem;
+  font-size: clamp(1rem, 2vw, 1.19rem);
+  font-weight: 640;
+  text-decoration: none;
+}
+
+.piece-link-icon {
+  flex: none;
+  inline-size: 1em;
+  block-size: 1em;
+  background: currentColor;
+  mask: url('../../assets/icons/link.svg') center / contain no-repeat;
+}
+
+@media (forced-colors: active) {
+  .piece-link-icon { forced-color-adjust: none; background: LinkText; }
+}
+
+.literature-favourites { grid-area: favourites; }
+.favourite-books li { padding-block: .5rem; font-size: .9rem; }
+
+.current-read {
+  --reading-paper: #171b15;
+  --reading-veil: rgb(23 27 21 / .96);
+  --reading-tail: rgb(23 27 21 / .12);
+  grid-area: reading;
+  padding: clamp(1rem, 3vw, 1.4rem);
+  border: 1px solid var(--line);
+  border-radius: .75rem;
+  background: linear-gradient(105deg, var(--reading-veil) 15%, var(--reading-tail) 100%),
+    url('../../assets/patterns/daisies.svg') center / cover no-repeat var(--reading-paper);
+}
+
+:root[data-theme='light'] .current-read {
+  --reading-paper: #e7e8d9;
+  --reading-veil: rgb(231 232 217 / .97);
+  --reading-tail: rgb(231 232 217 / .12);
+}
+
+.current-read cite { font-size: clamp(1.1rem, 2.5vw, 1.65rem); font-weight: 650; line-height: 1.2; }
+.current-read span { display: block; margin-top: .3rem; color: var(--ink); font-size: .88rem; }
+
+@media (min-width: 42rem) {
+  .literature-layout {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    grid-template-areas: 'pieces reading' 'pieces favourites';
+    row-gap: 1.15rem;
+  }
+
+  .literature-pieces {
+    align-self: stretch;
+    padding-inline-end: clamp(1.2rem, 3vw, 2rem);
+    border-inline-end: 1px solid var(--line);
+  }
+}

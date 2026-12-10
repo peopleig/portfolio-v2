@@ -7,10 +7,9 @@ const { frontmatter } = Astro.props;
 
 <Base title={`${frontmatter.title} | Prachet Patel`} description={frontmatter.description}>
   <div class="wrap inner-page">
-    <a class="return-link" href={sitePath('#writing')}>Back to writing</a>
+    <a class="return-link" href={sitePath('#literature')}>Back to Literature</a>
     <article class="reading-page">
       <h1>{frontmatter.title}</h1>
-      {frontmatter.draftExample && <p class="preview-note">Sample piece</p>}
       <div class="prose">
         <slot />
       </div>

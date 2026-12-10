@@ -1,0 +1,42 @@
+---
+import type { MarkdownInstance } from 'astro';
+import { reading } from '../content/portfolio';
+import '../styles/literature.css';
+
+type Piece = { title: string; order: number };
+
+const pieces = Object.values(
+  import.meta.glob<MarkdownInstance<Piece>>('../pages/writing/*.md', { eager: true }),
+).sort((a, b) => a.frontmatter.order - b.frontmatter.order);
+---
+
+<section class="page-section" id="literature" aria-labelledby="literature-title">
+  <h2 id="literature-title">Literature</h2>
+  <div class="literature-layout">
+    <div class="literature-pieces">
+      <h3>Pieces</h3>
+      <ul class="piece-list">
+        {pieces.map(({ frontmatter, url }) => (
+          <li>
+            <a class="piece-entry" href={url}>
+              {frontmatter.title}
+              <span class="piece-link-icon" aria-hidden="true"></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="current-read">
+      <h3>Reading right now</h3>
+      <p><cite>{reading.current}</cite><span>by {reading.author}</span></p>
+    </div>
+
+    <div class="literature-favourites">
+      <h3>A few favourites</h3>
+      <ul class="favourite-books">
+        {reading.favourites.map((book) => <li>{book}</li>)}
+      </ul>
+    </div>
+  </div>
+</section>

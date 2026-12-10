@@ -69,9 +69,9 @@ export const workGroups: { id: string; label: string; projects: Project[] }[] = 
 ];
 
 export const reading = {
-  current: 'The Remains of the Day',
-  author: 'Kazuo Ishiguro',
-  favourites: ['Earthsea', 'Piranesi', 'The Hobbit'],
+  current: 'The Silent Patient',
+  author: 'Alex Michaelides',
+  favourites: ['Sherlock Holmes', 'Angels and Demons (Dan Brown)', "Robert Ludlum's books"],
 };
 
 export const socials = [
