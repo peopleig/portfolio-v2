@@ -21,7 +21,7 @@ const { project } = Astro.props;
 <Base title={`${project.title} | Prachet Patel`} description={project.description}>
   <div class="wrap inner-page">
     <a class="return-link" href={sitePath('#work')}>Back to work</a>
-    <article class="project-sheet standalone-project" data-colour={project.colour}>
+    <article class="project-sheet standalone-project">
       <h1>{project.title}</h1>
       <ProjectDescription project={project} />
     </article>

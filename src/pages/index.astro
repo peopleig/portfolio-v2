@@ -19,13 +19,8 @@ const pieces = Object.values(
 <Base>
   <div class="wrap portfolio-sections">
     <section class="hero" aria-labelledby="intro-title">
-      <div class="hero-copy">
-        <h1 id="intro-title">Hi, I’m <span>Prachet.</span></h1>
-        <p>I’m a third-year CSE undergrad at IIT Roorkee. I like building little things, taking photos, and checking the United score more than I should.</p>
-      </div>
-      <div class="hero-doodle" aria-hidden="true">
-        <div class="doodle-note"><span></span></div>
-      </div>
+      <h1 id="intro-title">Hi, I’m <span>Prachet.</span></h1>
+      <p>I’m a third-year CSE undergrad at IIT Roorkee. I like building little things, taking photos, and checking the United score more than I should.</p>
     </section>
 
     <Work />
@@ -33,28 +28,30 @@ const pieces = Object.values(
 
     <section class="page-section writing-section" id="writing" aria-labelledby="writing-title">
       <h2 id="writing-title">Writing &amp; books</h2>
-      <div class="reading-shelf">
-        <ul class="writing-books" aria-label="Pieces">
-          {pieces.map(({ frontmatter, url }, index) => (
-            <li>
-              <a class="writing-book" data-colour={index % 2 ? 'yellow' : 'blue'} href={url}>
-                <span class="book-mark" aria-hidden="true"></span>
-                <h3>{frontmatter.title}</h3>
-                <span class="book-summary">{frontmatter.description}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-        <div class="shelf-notes">
-          <div class="currently-reading">
+      <div class="reading-spread">
+        <div class="writing-index">
+          <h3 id="pieces-title">Pieces</h3>
+          <ul aria-labelledby="pieces-title">
+            {pieces.map(({ frontmatter, url }) => (
+              <li>
+                <a class="piece-entry" href={url}>
+                  <h4>{frontmatter.title}</h4>
+                  <p>{frontmatter.description}</p>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="reading-notes">
+          <div>
             <h3>Reading right now</h3>
             <p class="current-book"><cite>{reading.current}</cite> <span>by {reading.author}</span></p>
           </div>
-          <div class="shelf-favourites">
+          <div>
             <h3>A few favourites</h3>
-            <ul class="book-stack">
-              {reading.favourites.map((book, index) => (
-                <li data-colour={['pink', 'mint', 'blue'][index % 3]}><cite>{book}</cite></li>
+            <ul class="favourite-books">
+              {reading.favourites.map((book) => (
+                <li><cite>{book}</cite></li>
               ))}
             </ul>
           </div>

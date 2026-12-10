@@ -32,9 +32,7 @@ import ProjectDescription from './ProjectDescription.astro';
                 class="project-entry"
                 href={sitePath(`work/${project.id}/`)}
                 data-project={project.id}
-                data-colour={project.colour}
               >
-                <span class="project-shape" aria-hidden="true"></span>
                 <span class="project-name">{project.title}</span>
                 <span class="project-summary">{project.description}</span>
                 <span class="project-open" aria-hidden="true">+</span>
@@ -46,7 +44,7 @@ import ProjectDescription from './ProjectDescription.astro';
     ))}
 
     <dialog class="project-dialog" aria-labelledby="project-title" data-project-dialog>
-      <div class="project-sheet" data-project-sheet>
+      <div class="project-sheet">
         <form method="dialog" class="dialog-controls">
           <button class="text-button" autofocus>Close <span aria-hidden="true">×</span></button>
         </form>
@@ -110,19 +108,19 @@ import ProjectDescription from './ProjectDescription.astro';
     const dialog = work.querySelector<HTMLDialogElement>('[data-project-dialog]')!;
     const title = dialog.querySelector<HTMLElement>('[data-project-title]')!;
     const content = dialog.querySelector<HTMLElement>('[data-project-content]')!;
-    const sheet = dialog.querySelector<HTMLElement>('[data-project-sheet]')!;
     let opener: HTMLAnchorElement | undefined;
 
     work.querySelectorAll<HTMLAnchorElement>('[data-project]').forEach((entry) => {
+      const projectId = entry.getAttribute('data-project');
+      const page = document.getElementById('project-' + projectId);
+      if (!(page instanceof HTMLTemplateElement) || typeof dialog.showModal !== 'function') return;
+
       entry.setAttribute('aria-haspopup', 'dialog');
       entry.addEventListener('click', (event) => {
         if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-        if (typeof dialog.showModal !== 'function') return;
 
-        const page = document.getElementById(`project-${entry.dataset.project}`) as HTMLTemplateElement;
         event.preventDefault();
         opener = entry;
-        sheet.dataset.colour = entry.dataset.colour;
         title.textContent = page.dataset.title ?? '';
         content.replaceChildren(page.content.cloneNode(true));
         dialog.scrollTop = 0;

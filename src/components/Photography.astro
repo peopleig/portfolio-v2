@@ -17,7 +17,7 @@ const previews = await Promise.all(photos.map((photo) => getImage({
   <div class="photo-board">
     <ul class="print-board" id="photo-prints" aria-label="Photo prints">
       {photos.map((photo, index) => (
-        <li class="print-slot" data-colour={['blue', 'pink', 'mint', 'yellow'][index % 4]}>
+        <li class="print-slot">
           <a
             class="photo-print"
             href={photo.image.src}

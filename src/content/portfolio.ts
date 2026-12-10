@@ -10,7 +10,6 @@ type ProjectLink = { label: string; href: string };
 export type Project = {
   id: string;
   title: string;
-  colour: 'pink' | 'blue' | 'yellow' | 'mint';
   description: string;
   detail: string;
   links: ProjectLink[];
@@ -25,7 +24,6 @@ export const workGroups: { id: string; label: string; projects: Project[] }[] = 
       {
         id: 'lethe',
         title: 'Lethe',
-        colour: 'pink',
         description: 'A memory allocator written in C.',
         detail: 'Lethe manages free blocks, merges neighbouring ones when they’re released, and keeps a small cache per thread. If you’ve ever wondered what happens after a call to malloc, this is a good place to poke around.',
         links: [{ label: 'View on GitHub', href: 'https://github.com/peopleig/Lethe' }],
@@ -33,7 +31,6 @@ export const workGroups: { id: string; label: string; projects: Project[] }[] = 
       {
         id: 'hermes',
         title: 'Hermes',
-        colour: 'blue',
         description: 'A distributed task queue written in Go.',
         detail: 'Hermes hands jobs to workers and uses leases to keep work moving if a worker drops out. Prometheus metrics give you a view into what the queue is doing.',
         links: [{ label: 'View on GitHub', href: 'https://github.com/peopleig/Hermes' }],
@@ -41,7 +38,6 @@ export const workGroups: { id: string; label: string; projects: Project[] }[] = 
       {
         id: 'footy-widget',
         title: 'Footy Widget',
-        colour: 'yellow',
         description: 'A little desktop widget for checking football scores.',
         detail: 'I check the score too often, especially when United are playing. A widget gives me somewhere to look without opening another tab.',
         links: [{ label: 'View on GitHub', href: 'https://github.com/peopleig/footy-widget' }],
@@ -49,7 +45,6 @@ export const workGroups: { id: string; label: string; projects: Project[] }[] = 
       {
         id: 'reminder-widget',
         title: 'Reminder Widget',
-        colour: 'mint',
         description: 'A desktop home for reminders I’d otherwise forget.',
         detail: 'This started with a simple idea: a reminder has a better chance of working if it stays where I can see it.',
         links: [{ label: 'View on GitHub', href: 'https://github.com/peopleig/reminder-widget' }],
@@ -63,7 +58,6 @@ export const workGroups: { id: string; label: string; projects: Project[] }[] = 
       {
         id: 'vortexdb',
         title: 'VortexDB',
-        colour: 'mint',
         description: 'A sample entry for a contribution to a storage engine.',
         detail: 'This is where the write-up will explain the problem, the part I worked on, and what changed in the project. The link opens the upstream repository.',
         links: [{ label: 'Upstream repository', href: 'https://github.com/sdslabs/VortexDB' }],
@@ -72,7 +66,6 @@ export const workGroups: { id: string; label: string; projects: Project[] }[] = 
       {
         id: 'club-project',
         title: 'Club project',
-        colour: 'pink',
         description: 'A sample entry for work on a student dev club project.',
         detail: 'This space is for a short story about building something with other people and a link to the work when the write-up is ready.',
         links: [],
