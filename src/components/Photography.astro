@@ -66,13 +66,15 @@ const collections = await Promise.all(photoCollections.map(async ({ name, photos
           <button class="text-button dialog-close" aria-label="Close" autofocus>×</button>
         </form>
       </header>
-      <div class="photo-display" data-photo-display>
-        <img alt="" data-full-photo draggable="false" />
-      </div>
-      <div class="photo-caption" data-photo-notes hidden>
-        <strong data-frame-title hidden></strong>
-        <p data-frame-caption hidden></p>
-      </div>
+      <figure class="photo-frame">
+        <div class="photo-display" data-photo-display>
+          <img alt="" data-full-photo draggable="false" />
+        </div>
+        <figcaption class="photo-caption" data-photo-notes hidden>
+          <strong data-frame-title hidden></strong>
+          <p data-frame-caption hidden></p>
+        </figcaption>
+      </figure>
       {slides.length > 1 && (
         <div class="gallery-controls" role="group" aria-label="Browse photographs">
           <button class="text-button" type="button" data-photo-step="-1"><span aria-hidden="true">←</span> Previous</button>
@@ -121,9 +123,10 @@ const collections = await Promise.all(photoCollections.map(async ({ name, photos
       if (totalCount) totalCount.textContent = `${current + 1} / ${slides.length}`;
       frameTitle.textContent = photo.title ?? '';
       frameTitle.hidden = !photo.title;
-      caption.textContent = photo.caption ?? '';
-      caption.hidden = !photo.caption;
-      notes.hidden = !photo.title && !photo.caption;
+      const captionText = photo.caption ?? photo.alt;
+      caption.textContent = captionText;
+      caption.hidden = !captionText;
+      notes.hidden = !photo.title && !captionText;
 
       if (slides.length > 1) new Image().src = slides[(current + 1) % slides.length].src;
     }
