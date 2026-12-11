@@ -6,7 +6,8 @@ export type Project = {
   description: string;
   detail: string;
   links: ProjectLink[];
-  draft?: boolean;
+  contribution?: boolean;
+  org?: string;
 };
 
 export const workGroups: { id: string; label: string; projects: Project[] }[] = [
@@ -14,6 +15,20 @@ export const workGroups: { id: string; label: string; projects: Project[] }[] = 
     id: 'personal',
     label: 'My projects',
     projects: [
+      {
+        id: 'minerva',
+        title: 'Minerva',
+        description: 'A compiler for a C-like language written in C++',
+        detail: 'Minerva is a toy C-like compiler (and a course group project) written in C++, named after the Roman goddess of wisdom. The target architecture is MIPS and it uses a 3AC IR.',
+        links: [{ label: 'View on GitHub', href: 'https://github.com/tokio-drift/minerva' }],
+      },
+      {
+        id: 'raccoon',
+        title: 'RACCOON',
+        description: 'Reliable and Consistent Cybersecurity Operations Over Network',
+        detail: 'A network forensics tool and a course project. Give it a saved network capture (.pcap or .pcapng) and it helps you understand the conversations inside it, recover supported files, and review the evidence in a local browser dashboard or report.',
+        links: [{ label: 'View on GitHub', href: 'https://github.com/tokio-drift/raccoon' }],
+      },
       {
         id: 'lethe',
         title: 'Lethe',
@@ -29,19 +44,40 @@ export const workGroups: { id: string; label: string; projects: Project[] }[] = 
         links: [{ label: 'View on GitHub', href: 'https://github.com/peopleig/Hermes' }],
       },
       {
-        id: 'footy-widget',
-        title: 'Footy Widget',
-        description: 'A little desktop widget for checking football scores.',
-        detail: 'I check the score too often, especially when United are playing. A widget gives me somewhere to look without opening another tab.',
-        links: [{ label: 'View on GitHub', href: 'https://github.com/peopleig/footy-widget' }],
+        id: 'hyperion',
+        title: 'Hyperion',
+        description: 'A feature-packed image editor that runs on any browser',
+        detail: 'Hyperion is a browser-based photo editor built with React. It supports global tonal and color adjustments, selective local masking, crop/rotate tools, multi-image workflow, and export in common web formats.',
+        links: [{ label: 'View on GitHub', href: 'https://github.com/tokio-drift/hyperion' }],
       },
       {
-        id: 'reminder-widget',
-        title: 'Reminder Widget',
-        description: 'A desktop home for reminders I’d otherwise forget.',
-        detail: 'This started with a simple idea: a reminder has a better chance of working if it stays where I can see it.',
-        links: [{ label: 'View on GitHub', href: 'https://github.com/peopleig/reminder-widget' }],
+        id: 'deepfake',
+        title: 'Deepfake Audio',
+        description: 'A model written to detect AI/Machine generated audio using ResNet34',
+        detail: 'A lab course group project in Python which uses modified ResNet34 to differentiate between natural and artificial audio. The result of a LOT of literature reviews.',
+        links: [{ label: 'View on GitHub', href: 'https://github.com/peopleig/deepfake-audio-detection' }],
       },
+      {
+        id: 'moneta',
+        title: 'Moneta',
+        description: 'Mixture of cache-conditional experts for efficient mobile device inference',
+        detail: 'This project reproduces the key ideas from the paper "Mixture of Cache-Conditional Experts for Efficient Mobile Device Inference" using a synthetic router-logit simulation.',
+        links: [{ label: 'View on GitHub', href: 'https://github.com/peopleig/moneta' }],
+      },
+      {
+        id: 'footy-widget',
+        title: 'footy.',
+        description: 'A desktop widget for my incessant need to check the score',
+        detail: 'Gets you persistent desktop widget cards, a score indicator on your status bar, popups for important events in the match, and a normal app for configuring everything and viewing extra details.',
+        links: [{ label: 'View on GitHub', href: 'https://github.com/peopleig/footy-widget' }],
+      },
+      // {
+      //   id: 'reminder-widget',
+      //   title: 'Minder',
+      //   description: 'A desktop home for reminders I’d otherwise forget.',
+      //   detail: 'This started with a simple idea: a reminder has a better chance of working if it stays where I can see it.',
+      //   links: [{ label: 'View on GitHub', href: 'https://github.com/peopleig/reminder-widget' }],
+      // },
     ],
   },
   {
@@ -51,18 +87,11 @@ export const workGroups: { id: string; label: string; projects: Project[] }[] = 
       {
         id: 'vortexdb',
         title: 'VortexDB',
-        description: 'A sample entry for a contribution to a storage engine.',
-        detail: 'This is where the write-up will explain the problem, the part I worked on, and what changed in the project. The link opens the upstream repository.',
+        description: 'A lightweight, vector database built from scratch in Rust',
+        detail: 'Currently working on different issues. Started working with building the Python client.',
         links: [{ label: 'Upstream repository', href: 'https://github.com/sdslabs/VortexDB' }],
-        draft: true,
-      },
-      {
-        id: 'club-project',
-        title: 'Club project',
-        description: 'A sample entry for work on a student dev club project.',
-        detail: 'This space is for a short story about building something with other people and a link to the work when the write-up is ready.',
-        links: [],
-        draft: true,
+        contribution: true,
+        org: 'SDSLabs',
       },
     ],
   },
