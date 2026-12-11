@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Intro from '../components/Intro.astro';
 import Literature from '../components/Literature.astro';
 import Photography from '../components/Photography.astro';
 import Work from '../components/Work.astro';
@@ -7,10 +8,7 @@ import Work from '../components/Work.astro';
 
 <Base>
   <div class="wrap portfolio-sections">
-    <section class="hero" aria-labelledby="intro-title">
-      <h1 id="intro-title">Hi, I’m <span>Prachet.</span></h1>
-      <p>I’m a third-year CSE undergrad at IIT Roorkee. I like building little things, taking photos, and checking the United score more than I should.</p>
-    </section>
+    <Intro />
 
     <Work />
     <Photography />

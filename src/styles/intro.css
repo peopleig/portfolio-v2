@@ -1,0 +1,19 @@
+.hero { padding-block: clamp(3.5rem, 8.6vw, 7.25rem) clamp(3.5rem, 7.7vw, 6.5rem); }
+
+.hero h1 {
+  font-size: clamp(2.2rem, 7vw, 5.3rem);
+  font-weight: 700;
+  letter-spacing: -.065em;
+  line-height: 1.06;
+  text-wrap: initial;
+}
+
+.hero h1 span { display: inline-block; }
+
+.hero p {
+  max-width: 58ch;
+  margin-top: clamp(1rem, 2.3vw, 1.5rem);
+  color: var(--muted);
+  font-size: clamp(.96rem, 1.78vw, 1.16rem);
+  line-height: 1.65;
+}
