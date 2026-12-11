@@ -1,8 +1,41 @@
 ---
 import '../styles/intro.css';
+
+const greeting = 'Hi, I’m';
+const name = 'Prachet.';
 ---
 
+<script is:inline>
+  (() => {
+    const motionAllowed = matchMedia('(prefers-reduced-motion: no-preference) and (forced-colors: none)');
+    if (location.hash || !motionAllowed.matches) return;
+
+    const root = document.documentElement;
+    root.setAttribute('data-intro-opening', '');
+    const timeout = setTimeout(finishOpening, 1100);
+
+    function finishOpening() {
+      root.removeAttribute('data-intro-opening');
+      document.removeEventListener('animationend', onAnimationEnd);
+      clearTimeout(timeout);
+    }
+
+    function onAnimationEnd(event) {
+      if (event.animationName === 'intro-ink-out') finishOpening();
+    }
+
+    document.addEventListener('animationend', onAnimationEnd);
+  })();
+</script>
+
 <section class="hero" aria-labelledby="intro-title">
-  <h1 id="intro-title">Hi, I’m <span>Prachet.</span></h1>
-  <p>I’m a third-year CSE undergrad at IIT Roorkee. I like building little things, taking photos, and checking the United score more than I should.</p>
+  <div class="intro-ink" aria-hidden="true"></div>
+  <div class="intro-copy">
+    <div class="intro-headline">
+      <h1 id="intro-title">{greeting} <span>{name}</span></h1>
+      <div class="intro-echo intro-echo--red" aria-hidden="true">{greeting} <span>{name}</span></div>
+      <div class="intro-echo intro-echo--blue" aria-hidden="true">{greeting} <span>{name}</span></div>
+    </div>
+    <p>I’m a third-year CSE undergrad at IIT Roorkee. I like building little things, taking photos, and checking the United score more than I should.</p>
+  </div>
 </section>
