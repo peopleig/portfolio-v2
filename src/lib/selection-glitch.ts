@@ -1,4 +1,4 @@
-type EdgeRect = Pick<DOMRect, 'left' | 'top' | 'right' | 'bottom'>;
+type EdgeRect = { left: number; top: number; right: number; bottom: number };
 
 const layer = document.createElement('div');
 layer.className = 'selection-glitch';
