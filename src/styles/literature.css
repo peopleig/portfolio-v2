@@ -62,7 +62,7 @@
   --reading-tail: rgb(238 232 216 / .12);
 }
 
-.current-read cite { font-size: clamp(1.1rem, 2.5vw, 1.65rem); font-weight: 650; line-height: 1.2; }
+.current-read cite { font-size: clamp(1.1rem, 2.5vw, 1.65rem); font-style: normal; font-weight: 650; line-height: 1.2; }
 .current-read span { display: block; margin-top: .3rem; color: var(--ink); font-size: .88rem; }
 
 @media (min-width: 42rem) {

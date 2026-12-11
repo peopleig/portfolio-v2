@@ -69,8 +69,8 @@ export const workGroups: { id: string; label: string; projects: Project[] }[] = 
 ];
 
 export const reading = {
-  current: 'The Silent Patient',
-  author: 'Alex Michaelides',
+  current: 'Mother Mary Comes to Me',
+  author: 'Arundhati Roy',
   favourites: ['Sherlock Holmes', 'Angels and Demons (Dan Brown)', "Robert Ludlum's books"],
 };
 
